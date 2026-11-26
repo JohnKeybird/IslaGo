@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Your Trip | IslaGo!</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+           BOOKING PAGE
+        ========================================= */
+
+        .booking-section {
+            min-height: 100vh;
+            padding: 140px 7% 80px;
+            background: var(--dark, #102d35);
+            color: var(--white, #fff);
+        }
+
+        .booking-heading {
+            max-width: 750px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .booking-heading h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin: 12px 0;
+        }
+
+        .booking-heading h1 span {
+            color: var(--golden-yellow, #ffb638);
+        }
+
+        .booking-heading p {
+            line-height: 1.7;
+            opacity: .8;
+        }
+
+        .booking-container {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .booking-form,
+        .booking-summary {
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .booking-form h2,
+        .booking-summary h2 {
+            margin: 0 0 25px;
+        }
+
+        .booking-form h3 {
+            margin: 28px 0 15px;
+            color: var(--golden-yellow, #ffb638);
+            font-size: 1rem;
+        }
+
+        .booking-field {
+            margin-bottom: 18px;
+        }
+
+        .booking-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .booking-field input,
+        .booking-field select,
+        .booking-field textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,.2);
+            background: #fff;
+            color: #18333a;
+            font: inherit;
+            outline: none;
+        }
+
+        .booking-field input:focus,
+        .booking-field select:focus,
+        .booking-field textarea:focus {
+            border-color: var(--golden-yellow, #ffb638);
+            box-shadow: 0 0 0 2px rgba(255,182,56,.2);
+        }
+
+        .booking-field textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .booking-field select:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .booking-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .booking-summary {
+            position: sticky;
+            top: 25px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 16px 0;
+            font-size: .95rem;
+        }
+
+        .summary-line span:first-child {
+            opacity: .75;
+        }
+
+        .summary-line span:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .summary-divider {
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,.2);
+            margin: 22px 0;
+        }
+
+        .booking-total {
+            font-size: 1.5rem;
+            color: var(--golden-yellow, #ffb638);
+            font-weight: 800;
+        }
+
+        .booking-note {
+            font-size: .82rem;
+            line-height: 1.6;
+            opacity: .7;
+            margin-top: 20px;
+        }
+
+        .booking-submit {
+            width: 100%;
+            border: 0;
+            border-radius: 9px;
+            padding: 15px;
+            margin-top: 15px;
+            background: var(--golden-yellow, #ffb638);
+            color: #18333a;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .booking-submit:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .booking-message {
+            color: #ffb6a8;
+            font-size: .85rem;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 800px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .booking-section {
+                padding: 115px 5% 55px;
+            }
+
+            .booking-form,
+            .booking-summary {
+                padding: 22px;
+            }
+
+            .booking-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main id="mainContent">
+
+        <!-- =========================================
+             NAVIGATION
+        ========================================== -->
+
+        <header class="navbar">
+
+            <a href="index.html" class="nav-brand">
+                <img src="logo.png" alt="IslaGo!">
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#home" class="nav-link">Destinations</a>
+                <a href="packages.html" class="nav-link">Packages</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="about.html#contact" class="nav-link nav-contact">Contact</a>
+            </nav>
+
+        </header>
+
+
+        <!-- =========================================
+             BOOKING SECTION
+        ========================================== -->
+
+        <section class="booking-section">
+
+            <div class="booking-heading">
+
+                <p class="info-label">YOUR NEXT ADVENTURE STARTS HERE</p>
+
+                <h1>
+                    BOOK YOUR <span>ISLAND GETAWAY.</span>
+                </h1>
+
+                <p>
+                    Complete your booking details and choose your preferred
+                    destination. We'll prepare your trip summary for review.
+                </p>
+
+            </div>
+
+
+            <div class="booking-container">
+
+                <!-- =========================================
+                     BOOKING FORM
+                ========================================== -->
+
+                <form class="booking-form" id="bookingForm">
+
+                    <h2>Booking Details</h2>
+
+
+                    <!-- PACKAGE SELECTION -->
+
+                    <h3>1. Select Your Package</h3>
+
+                    <div class="booking-field">
+
+                        <label for="package">Tour Package *</label>
+
+                        <select id="package" name="package" required>
+
+                            <option value="">Select a package</option>
+
+                            <option value="solo">IslaGo Solo Saver</option>
+
+                            <option value="duo">IslaGo Duo Escape</option>
+
+                            <option value="barkada">IslaGo Barkada</option>
+
+                            <option value="bigBarkada">IslaGo Big Barkada</option>
+
+                            <option value="family">IslaGo Big Family Getaway</option>
+
+                            <option value="squad">IslaGo Squad & Family Bundle</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESTINATION SELECTION -->
+
+                    <h3>2. Choose Your Destination</h3>
+
+                    <div class="booking-field">
+
+                        <label for="region">Region *</label>
+
+                        <select id="region" name="region" required>
+
+                            <option value="">Select a region</option>
+
+                            <option value="luzon">Luzon</option>
+
+                            <option value="visayas">Visayas</option>
+
+                            <option value="mindanao">Mindanao</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="booking-field">
+
+                        <label for="island">Island / Province *</label>
+
+                        <select id="island" name="island" required disabled>
+
+                            <option value="">Select a region first</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="booking-field">
+
+                        <label for="destination">Specific Destination *</label>
+
+                        <select id="destination" name="destination" required disabled>
+
+                            <option value="">Select an island first</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TRAVEL INFORMATION -->
+
+                    <h3>3. Travel Information</h3>
+
+                    <div class="booking-row">
+
+                        <div class="booking-field">
+
+                            <label for="travelDate">Travel Date *</label>
+
+                            <input type="date" id="travelDate"
+                                   name="travelDate" required>
+
+                        </div>
+
+
+                        <div class="booking-field">
+
+                            <label for="travelers">Number of Travelers *</label>
+
+                            <input type="number" id="travelers"
+                                   name="travelers" min="1" max="25"
+                                   value="1" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="booking-field">
+
+                        <label for="requests">Additional Requests (Optional)</label>
+
+                        <textarea id="requests" name="requests"
+                                  placeholder="Tell us if you have any special requests..."></textarea>
+
+                    </div>
+
+
+                    <!-- CUSTOMER INFORMATION -->
+
+                    <h3>4. Customer Information</h3>
+
+                    <div class="booking-field">
+
+                        <label for="customerName">Full Name *</label>
+
+                        <input type="text" id="customerName"
+                               name="customerName"
+                               placeholder="Enter your full name" required>
+
+                    </div>
+
+
+                    <div class="booking-row">
+
+                        <div class="booking-field">
+
+                            <label for="email">Email Address *</label>
+
+                            <input type="email" id="email" name="email"
+                                   placeholder="example@email.com" required>
+
+                        </div>
+
+
+                        <div class="booking-field">
+
+                            <label for="phone">Contact Number *</label>
+
+                            <input type="tel" id="phone" name="phone"
+                                   placeholder="09XXXXXXXXX" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="booking-message" id="bookingMessage"
+                       role="alert"></p>
+
+
+                    <button type="submit" class="booking-submit">
+                        REVIEW MY BOOKING →
+                    </button>
+
+                </form>
+
+
+                <!-- =========================================
+                     BOOKING SUMMARY
+                ========================================== -->
+
+                <aside class="booking-summary">
+
+                    <h2>Your Trip Summary</h2>
+
+
+                    <div class="summary-line">
+                        <span>Package</span>
+                        <span id="summaryPackage">Not selected</span>
+                    </div>
+
+
+                    <div class="summary-line">
+                        <span>Destination</span>
+                        <span id="summaryDestination">Not selected</span>
+                    </div>
+
+
+                    <div class="summary-line">
+                        <span>Travelers</span>
+                        <span id="summaryTravelers">1</span>
+                    </div>
+
+
+                    <div class="summary-line">
+                        <span>Travel Date</span>
+                        <span id="summaryDate">Not selected</span>
+                    </div>
+
+
+                    <hr class="summary-divider">
+
+
+                    <div class="summary-line">
+                        <span>Total Package Price</span>
+                        <span class="booking-total" id="summaryPrice">₱0</span>
+                    </div>
+
+
+                    <p class="booking-note">
+                        The displayed amount is the estimated total package
+                        price based on your selected package and destination.
+                        Your booking details will be reviewed before confirmation.
+                    </p>
+
+
+                    <p class="booking-note">
+                        This website currently demonstrates the booking process.
+                        Submitting a booking does not yet process payment or
+                        guarantee a confirmed reservation.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- GLOBAL WEBSITE JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <!-- BOOKING PAGE JAVASCRIPT -->
+    <script src="booking.js"></script>
+
+</body>
+</html>

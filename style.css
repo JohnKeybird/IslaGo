@@ -1,0 +1,1551 @@
+
+/* =========================================
+   ISLAGO! — GLOBAL STYLES
+========================================= */
+
+:root {
+    --sunset-orange: #F15A24;
+    --golden-yellow: #FFB638;
+    --ocean-cyan: #12DCE0;
+    --brand-red: #CE3E43;
+    --white: #FFFFFF;
+    --dark: #17343B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    background: var(--white);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   ORIGINAL LOADING SCREEN
+========================================= */
+
+#loaderScreen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    z-index: 9999;
+    background: linear-gradient(
+        180deg,
+        #80E3EA 0%,
+        #B9F0E9 48%,
+        #FFF0C5 100%
+    );
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#loaderScreen.loader-finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 55px 25px 45px;
+}
+
+.loader-brand {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.loader-brand img {
+    width: 260px;
+    max-width: 75vw;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.12));
+}
+
+.travel-scene {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 360px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cloud {
+    position: absolute;
+    width: 110px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50px;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.04));
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 48px;
+    height: 48px;
+    top: -22px;
+    left: 18px;
+}
+
+.cloud::after {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    right: 12px;
+}
+
+.cloud-one {
+    top: 20%;
+    left: 10%;
+    animation: cloudFloat 5s ease-in-out infinite alternate;
+}
+
+.cloud-two {
+    top: 38%;
+    right: 10%;
+    transform: scale(0.75);
+    animation: cloudFloat 7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cloudFloat {
+    from { translate: -10px 0; }
+    to { translate: 15px 0; }
+}
+
+.airplane {
+    position: absolute;
+    top: 30%;
+    left: 12%;
+    z-index: 4;
+    font-size: 65px;
+    color: var(--sunset-orange);
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.12));
+    animation: airplaneFly 4s ease-in-out infinite alternate;
+}
+
+@keyframes airplaneFly {
+    0% {
+        left: 12%;
+        top: 30%;
+        transform: rotate(-12deg);
+    }
+    100% {
+        left: 78%;
+        top: 15%;
+        transform: rotate(-5deg);
+    }
+}
+
+.island {
+    position: absolute;
+    bottom: 65px;
+    width: 310px;
+    height: 145px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 3;
+}
+
+.island-palm {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    font-size: 85px;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+.island-ground {
+    position: absolute;
+    bottom: 0;
+    width: 310px;
+    height: 75px;
+    background: linear-gradient(180deg, #FFCB65, #F4A64B);
+    border-radius: 50% 50% 35% 35%;
+}
+
+.ocean {
+    position: absolute;
+    bottom: 0;
+    width: 120%;
+    height: 115px;
+    background: linear-gradient(180deg, #35D9D8, #12BFCB);
+    border-radius: 50% 50% 0 0;
+}
+
+.loader-footer {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.loader-footer p {
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.loading-track {
+    width: 100%;
+    height: 9px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--sunset-orange),
+        var(--golden-yellow)
+    );
+    border-radius: inherit;
+    transition: width 0.04s linear;
+}
+
+.loading-percent {
+    color: var(--brand-red);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   MAIN WEBSITE
+========================================= */
+
+#mainContent {
+    position: relative;
+    min-height: 100vh;
+    background: var(--white);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease;
+}
+
+#mainContent.show-content {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 82px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 20px rgba(23, 52, 59, 0.08);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+}
+
+.nav-brand img {
+    display: block;
+    width: 125px;
+    max-height: 68px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-link {
+    position: relative;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--sunset-orange);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 0;
+    height: 3px;
+    border-radius: 5px;
+    background: var(--ocean-cyan);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-contact {
+    padding: 12px 20px;
+    border-radius: 30px;
+    color: white;
+    background: var(--sunset-orange);
+}
+
+.nav-contact:hover {
+    color: white;
+    background: var(--brand-red);
+}
+
+.nav-contact::after {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    border-radius: 5px;
+    background: var(--dark);
+    transition: 0.3s ease;
+}
+
+.menu-toggle.menu-active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.menu-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.menu-active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* =========================================
+   ARCHIPELAGO SHOWCASE
+========================================= */
+
+.archipelago-section {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 125px 5% 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(18, 220, 224, 0.10), transparent 55%),
+        linear-gradient(180deg, #F5FFFF 0%, #FFFFFF 65%, #FFF6E7 100%);
+}
+
+.archipelago-section::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid rgba(18, 220, 224, 0.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.showcase-heading {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.showcase-label {
+    color: var(--sunset-orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 13px;
+}
+
+.showcase-heading h1 {
+    color: var(--dark);
+    font-size: clamp(36px, 5vw, 65px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.showcase-heading h1 span {
+    color: var(--sunset-orange);
+}
+
+.showcase-subtitle {
+    max-width: 520px;
+    margin: 15px auto 0;
+    color: #64777A;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   ISLAND BUTTON GRID
+========================================= */
+
+.archipelago {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 22px;
+    justify-items: center;
+    align-items: center;
+}
+
+.island-card {
+    position: relative;
+    width: 100%;
+    max-width: 225px;
+    height: 175px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    isolation: isolate;
+    transition:
+        transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 0.4s ease;
+    -webkit-tap-highlight-color: transparent;
+    transform-origin: center center;
+}
+
+/* Bottom row arrangement */
+
+.island-card:nth-child(5) {
+    grid-column: 1 / 2;
+    margin-left: 50%;
+}
+
+.island-card:nth-child(6) {
+    grid-column: 2 / 4;
+}
+
+.island-card:nth-child(7) {
+    grid-column: 4 / 5;
+    margin-right: 50%;
+}
+
+
+/* ENLARGED HOVER EFFECT */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .island-card:hover {
+        z-index: 20;
+        transform: scale(1.22) translateY(-9px);
+        filter: drop-shadow(0 18px 22px rgba(23, 52, 59, 0.20));
+    }
+
+    .island-card:hover .island-shape {
+        box-shadow: 0 20px 40px rgba(23, 52, 59, 0.25);
+    }
+
+}
+
+.island-card:focus-visible,
+.island-card.selected {
+    z-index: 5;
+    outline: none;
+}
+
+.island-card:focus-visible {
+    transform: scale(1.08) translateY(-4px);
+}
+
+
+/* =========================================
+   NATURAL ORGANIC ISLAND SILHOUETTES
+========================================= */
+
+/* Each shape has a different coastline.
+   Curved clip paths create a more natural look. */
+
+.island-card:nth-child(1) .island-shape {
+    clip-path: polygon(
+        7% 38%,
+        13% 25%,
+        24% 20%,
+        30% 11%,
+        43% 14%,
+        49% 5%,
+        59% 10%,
+        67% 5%,
+        76% 14%,
+        89% 18%,
+        94% 32%,
+        88% 42%,
+        97% 53%,
+        90% 66%,
+        93% 77%,
+        81% 83%,
+        72% 94%,
+        59% 88%,
+        48% 96%,
+        37% 87%,
+        23% 91%,
+        17% 78%,
+        5% 69%,
+        10% 55%
+    );
+}
+
+/* Coron — rugged and uneven */
+.island-card:nth-child(2) .island-shape {
+    clip-path: polygon(
+        19% 10%,
+        31% 15%,
+        39% 7%,
+        48% 16%,
+        60% 5%,
+        68% 15%,
+        81% 12%,
+        88% 25%,
+        97% 32%,
+        89% 44%,
+        94% 54%,
+        83% 64%,
+        89% 76%,
+        74% 83%,
+        67% 96%,
+        53% 87%,
+        41% 94%,
+        34% 81%,
+        20% 86%,
+        14% 73%,
+        4% 63%,
+        12% 49%,
+        3% 37%,
+        13% 26%
+    );
+}
+
+/* Boracay — long and narrow */
+.island-card:nth-child(3) .island-shape {
+    clip-path: polygon(
+        4% 45%,
+        13% 32%,
+        24% 28%,
+        34% 17%,
+        48% 22%,
+        57% 13%,
+        70% 22%,
+        84% 19%,
+        96% 34%,
+        91% 47%,
+        97% 59%,
+        85% 69%,
+        75% 84%,
+        61% 80%,
+        50% 93%,
+        37% 82%,
+        24% 88%,
+        15% 74%,
+        4% 66%,
+        10% 55%
+    );
+}
+
+/* Siargao — broad, irregular coastline */
+.island-card:nth-child(4) .island-shape {
+    clip-path: polygon(
+        14% 17%,
+        27% 7%,
+        39% 15%,
+        48% 5%,
+        62% 13%,
+        72% 7%,
+        85% 19%,
+        95% 33%,
+        88% 47%,
+        97% 59%,
+        83% 72%,
+        86% 85%,
+        69% 90%,
+        56% 82%,
+        42% 95%,
+        31% 84%,
+        18% 89%,
+        9% 73%,
+        3% 57%,
+        11% 43%,
+        5% 30%
+    );
+}
+
+/* Bohol — rounded but asymmetric */
+.island-card:nth-child(5) .island-shape {
+    clip-path: polygon(
+        9% 31%,
+        19% 18%,
+        31% 21%,
+        40% 9%,
+        53% 14%,
+        64% 5%,
+        77% 16%,
+        91% 22%,
+        96% 38%,
+        88% 52%,
+        95% 67%,
+        81% 78%,
+        72% 92%,
+        58% 86%,
+        44% 96%,
+        33% 84%,
+        19% 89%,
+        12% 75%,
+        3% 60%,
+        11% 47%
+    );
+}
+
+/* Cebu — elongated, with an uneven coast */
+.island-card:nth-child(6) .island-shape {
+    clip-path: polygon(
+        17% 6%,
+        30% 13%,
+        39% 7%,
+        49% 17%,
+        58% 10%,
+        69% 19%,
+        81% 15%,
+        91% 29%,
+        86% 42%,
+        96% 55%,
+        84% 67%,
+        89% 80%,
+        73% 88%,
+        62% 81%,
+        51% 95%,
+        41% 84%,
+        29% 93%,
+        21% 79%,
+        10% 70%,
+        15% 55%,
+        5% 43%,
+        14% 29%
+    );
+}
+
+/* Siquijor — compact, rounded irregular silhouette */
+.island-card:nth-child(7) .island-shape {
+    clip-path: polygon(
+        16% 19%,
+        30% 9%,
+        43% 15%,
+        54% 5%,
+        68% 13%,
+        82% 10%,
+        94% 28%,
+        89% 43%,
+        97% 57%,
+        86% 71%,
+        89% 84%,
+        71% 91%,
+        58% 83%,
+        44% 96%,
+        32% 85%,
+        18% 89%,
+        8% 74%,
+        3% 57%,
+        12% 43%,
+        5% 30%
+    );
+}
+
+
+/* =========================================
+   ISLAND IMAGE AND VIDEO
+========================================= */
+
+.island-shape {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background: #B8E9E7;
+    filter: drop-shadow(0 12px 15px rgba(23, 52, 59, 0.16));
+    transition: filter 0.4s ease;
+}
+
+.island-shape img,
+.island-shape video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease, opacity 0.4s ease;
+}
+
+.island-shape img {
+    z-index: 1;
+}
+
+.island-shape video {
+    z-index: 2;
+    opacity: 0;
+}
+
+.island-card.playing .island-shape video {
+    opacity: 1;
+}
+
+.island-card:hover .island-shape img,
+.island-card:focus-visible .island-shape img {
+    transform: scale(1.15);
+}
+
+
+/* Organic dark overlay follows the island silhouette */
+
+.island-shape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.72),
+        rgba(0, 0, 0, 0.03) 75%
+    );
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ISLAND LABELS
+========================================= */
+
+.island-name,
+.island-location {
+    position: absolute;
+    left: 50%;
+    z-index: 4;
+    width: 100%;
+    color: white;
+    text-align: center;
+    pointer-events: none;
+    transform: translateX(-50%);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.island-name {
+    bottom: 35px;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.island-location {
+    bottom: 19px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.island-card.selected .island-name {
+    color: var(--golden-yellow);
+}
+
+.island-card:focus-visible .island-shape {
+    filter: drop-shadow(0 0 8px var(--ocean-cyan));
+}
+
+
+/* =========================================
+   SELECTED ISLAND DETAILS
+========================================= */
+
+.island-details {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 30px;
+    padding: 22px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    border: 1px solid rgba(18, 220, 224, 0.3);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 12px 35px rgba(23, 52, 59, 0.07);
+    backdrop-filter: blur(12px);
+}
+
+.details-text {
+    flex: 1;
+}
+
+.details-label {
+    margin-bottom: 7px;
+    color: var(--sunset-orange);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.details-text h2 {
+    color: var(--dark);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+#selectedIslandLocation {
+    margin-top: 4px;
+    color: #8A9A9D;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#selectedIslandDescription {
+    max-width: 610px;
+    margin-top: 10px;
+    color: #53666A;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.details-button {
+    flex-shrink: 0;
+    padding: 15px 21px;
+    border-radius: 30px;
+    background: var(--sunset-orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.details-button span {
+    margin-left: 7px;
+    font-size: 15px;
+}
+
+.details-button:hover {
+    background: var(--brand-red);
+    transform: translateY(-3px);
+}
+
+.showcase-hint {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    color: #829497;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.showcase-hint span {
+    color: var(--sunset-orange);
+}
+
+
+/* =========================================
+   ABOUT AND CONTACT
+========================================= */
+
+.info-section {
+    min-height: 420px;
+    padding: 110px 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #FFF6E7;
+}
+
+.info-label {
+    color: var(--sunset-orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.info-section h2 {
+    max-width: 800px;
+    margin-top: 20px;
+    color: var(--dark);
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.15;
+}
+
+.info-section h2 span {
+    color: var(--brand-red);
+}
+
+.info-section > p:not(.info-label) {
+    max-width: 650px;
+    margin: 22px 0 30px;
+    color: #53666A;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.explore-button {
+    display: inline-block;
+    padding: 16px 30px;
+    background: var(--sunset-orange);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+.explore-button:hover {
+    background: var(--golden-yellow);
+    color: var(--dark);
+    transform: translateY(-4px);
+}
+
+.contact-section {
+    background: #E8FAF8;
+}
+
+.site-footer {
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    background: var(--dark);
+    color: white;
+}
+
+.site-footer img {
+    width: 105px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.site-footer p {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.site-footer span {
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+    .archipelago-section {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .archipelago {
+        max-width: 760px;
+        gap: 20px 12px;
+    }
+
+    .island-card {
+        height: 150px;
+    }
+
+    .island-name {
+        font-size: 14px;
+    }
+
+    .island-details {
+        max-width: 760px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION AND SHOWCASE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: 72px;
+        padding: 0 22px;
+    }
+
+    .nav-brand img {
+        width: 105px;
+        max-height: 60px;
+    }
+
+    .menu-toggle {
+        display: block;
+        z-index: 1002;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 27px;
+        background: white;
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: 0.3s ease;
+    }
+
+    .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .nav-contact {
+        padding: 12px 25px;
+    }
+
+    .archipelago-section {
+        min-height: auto;
+        padding: 105px 18px 45px;
+    }
+
+    .showcase-heading {
+        margin-bottom: 25px;
+    }
+
+    .showcase-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .showcase-heading h1 {
+        font-size: clamp(35px, 9vw, 50px);
+    }
+
+    .showcase-subtitle {
+        max-width: 330px;
+        font-size: 12px;
+    }
+
+    .archipelago {
+        max-width: 480px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px 9px;
+    }
+
+    .island-card {
+        width: 100%;
+        max-width: 190px;
+        height: 135px;
+    }
+
+    .island-card:nth-child(5) {
+        grid-column: auto;
+        margin-left: 0;
+    }
+
+    .island-card:nth-child(6) {
+        grid-column: auto;
+    }
+
+    .island-card:nth-child(7) {
+        grid-column: 1 / 3;
+        justify-self: center;
+        margin-right: 0;
+        width: 48%;
+    }
+
+    /* Touch devices do not need hover enlargement. */
+    .island-card:hover,
+    .island-card:focus-visible {
+        transform: none;
+    }
+
+    .island-card.selected {
+        transform: scale(1.04);
+    }
+
+    .island-name {
+        bottom: 29px;
+        font-size: 13px;
+        letter-spacing: 1px;
+    }
+
+    .island-location {
+        bottom: 15px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .island-details {
+        margin-top: 25px;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .details-text h2 {
+        font-size: 24px;
+    }
+
+    #selectedIslandDescription {
+        font-size: 12px;
+    }
+
+    .details-button {
+        align-self: flex-start;
+        padding: 13px 19px;
+    }
+
+    .showcase-hint {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .info-section {
+        min-height: 380px;
+        padding: 85px 25px;
+    }
+
+    .loader-content {
+        padding: 40px 18px 35px;
+    }
+
+    .loader-brand img {
+        width: 210px;
+    }
+
+    .travel-scene {
+        height: 300px;
+    }
+
+    .airplane {
+        font-size: 48px;
+    }
+
+    .island {
+        width: 250px;
+        height: 120px;
+        bottom: 55px;
+    }
+
+    .island-palm {
+        font-size: 68px;
+        bottom: 48px;
+    }
+
+    .island-ground {
+        width: 250px;
+        height: 65px;
+    }
+
+    .ocean {
+        height: 90px;
+    }
+
+    .cloud {
+        transform: scale(0.7);
+    }
+
+    .cloud-two {
+        transform: scale(0.55);
+    }
+
+    .loader-footer {
+        max-width: 300px;
+    }
+
+    .loader-footer p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .loader-brand img {
+        width: 180px;
+    }
+
+    .travel-scene {
+        height: 260px;
+    }
+
+    .island {
+        transform: scale(0.85);
+    }
+
+    .airplane {
+        font-size: 42px;
+    }
+
+    .archipelago {
+        gap: 13px 7px;
+    }
+
+    .island-card {
+        height: 120px;
+    }
+
+    .island-name {
+        font-size: 11px;
+    }
+
+    .island-location {
+        font-size: 6px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================
+   ISLAGO! — SEPARATE PACKAGES PAGE
+========================================= */
+
+.packages-section {
+    min-height: 100vh;
+    padding: 150px 7% 90px;
+    background: var(--dark);
+}
+
+.packages-heading {
+    max-width: 750px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.packages-heading h1 {
+    margin: 15px 0;
+    color: var(--white);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.packages-heading h1 span {
+    color: var(--golden-yellow);
+}
+
+.packages-heading > p:last-child {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.packages-grid {
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.package-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.07);
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--golden-yellow);
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.package-top {
+    margin-bottom: 25px;
+}
+
+.package-category {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: rgba(255, 182, 56, 0.15);
+    color: var(--golden-yellow);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.package-top h3 {
+    margin: 18px 0 12px;
+    color: var(--white);
+    font-size: 1.45rem;
+    line-height: 1.3;
+}
+
+.package-price {
+    color: var(--golden-yellow);
+    font-size: 2rem;
+    font-weight: 900;
+    margin: 12px 0 5px;
+}
+
+.package-price span {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.package-capacity {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.85rem;
+}
+
+.package-inclusions {
+    flex: 1;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.package-inclusions h4 {
+    color: var(--ocean-cyan);
+    font-size: 0.75rem;
+    letter-spacing: 1.2px;
+    margin-bottom: 18px;
+}
+
+.package-inclusions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.package-inclusions li {
+    position: relative;
+    padding-left: 23px;
+    margin-bottom: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.package-inclusions li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--golden-yellow);
+    font-weight: 900;
+}
+
+.package-perk {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(18, 220, 224, 0.09);
+    color: var(--ocean-cyan);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.package-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 28px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    background: var(--sunset-orange);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.package-button:hover {
+    background: var(--golden-yellow);
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+.package-button span {
+    font-size: 1.2rem;
+}
+
+.packages-note {
+    margin: 45px auto 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+/* PACKAGES RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .packages-section {
+        padding: 120px 6% 65px;
+    }
+
+    .packages-heading {
+        margin-bottom: 40px;
+    }
+
+    .packages-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .package-card {
+        padding: 25px;
+    }
+}

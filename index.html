@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IslaGo! | Go Where the Island Calls</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loaderScreen">
+        <div class="loader-content">
+            <div class="loader-brand">
+                <img src="logo.png" alt="IslaGo Travel Logo">
+            </div>
+
+            <div class="travel-scene">
+                <div class="cloud cloud-one"></div>
+                <div class="cloud cloud-two"></div>
+                <div class="airplane">✈</div>
+
+                <div class="island">
+                    <div class="island-palm">🌴</div>
+                    <div class="island-ground"></div>
+                </div>
+
+                <div class="ocean"></div>
+            </div>
+
+            <div class="loader-footer">
+                <p>PREPARING YOUR ISLAND ESCAPE</p>
+                <div class="loading-track">
+                    <div class="loading-progress"></div>
+                </div>
+                <span class="loading-percent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN WEBSITE -->
+    <main id="mainContent">
+
+        <!-- NAVIGATION -->
+        <header class="navbar">
+            <a href="index.html" class="nav-brand">
+                <img src="logo.png" alt="IslaGo!">
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="packages.html" class="nav-link">Packages</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="about.html#contact"
+                   class="nav-link nav-contact">Contact</a>
+            </nav>
+        </header>
+
+        <!-- SEVEN-ISLAND SHOWCASE -->
+        <section class="archipelago-section" id="home">
+
+            <div class="showcase-heading" id="destinations">
+                <p class="showcase-label">DISCOVER THE PHILIPPINES</p>
+
+                <h1>FIND YOUR <span>ISLAND.</span></h1>
+
+                <p class="showcase-subtitle">
+                    Seven destinations. Countless adventures.
+                    Choose an island and let the journey begin.
+                </p>
+            </div>
+
+            <div class="archipelago">
+
+                <!-- EL NIDO -->
+                <button class="island-card"
+                        type="button"
+                        data-island="El Nido"
+                        data-location="Palawan, Philippines"
+                        data-description="Discover turquoise lagoons, hidden beaches, and towering limestone cliffs in one of the Philippines' most breathtaking destinations.">
+
+                    <span class="island-shape">
+                        <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=85"
+                             alt="El Nido island scenery">
+
+                        <video muted loop playsinline preload="none">
+                            <source src="videos/el-nido.mp4" type="video/mp4">
+                        </video>
+                    </span>
+
+                    <span class="island-name">EL NIDO</span>
+                    <span class="island-location">PALAWAN</span>
+                </button>
+
+                <!-- CORON -->
+                <button class="island-card"
+                        type="button"
+                        data-island="Coron"
+                        data-location="Palawan, Philippines"
+                        data-description="Explore crystal-clear lakes, dramatic limestone formations, and unforgettable underwater adventures.">
+
+                    <span class="island-shape">
+                        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85"
+                             alt="Coron tropical scenery">
+
+                        <video muted loop playsinline preload="none">
+                            <source src="videos/coron.mp4" type="video/mp4">
+                        </video>
+                    </span>
+
+                    <span class="island-name">CORON</span>
+                    <span class="island-location">PALAWAN</span>
+                </button>
+
+                <!-- BORACAY -->
+                <button class="island-card"
+                        type="button"
+                        data-island="Boracay"
+                        data-location="Aklan, Philippines"
+                        data-description="Relax on powdery white beaches, swim in clear waters, and enjoy spectacular island sunsets.">
+
+                    <span class="island-shape">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85"
+                             alt="Boracay beach scenery">
+
+                        <video muted loop playsinline preload="none">
+                            <source src="videos/boracay.mp4" type="video/mp4">
+                        </video>
+                    </span>
+
+                    <span class="island-name">BORACAY</span>
+                    <span class="island-location">AKLAN</span>
+                </button>
+
+                <!-- SIARGAO -->
+                <button class="island-card"
+                        type="button"
+                        data-island="Siargao"
+                        data-location="Surigao del Norte, Philippines"
+                        data-description="Ride world-class waves, discover tropical lagoons, and experience the relaxed rhythm of island life.">
+
+                    <span class="island-shape">
+                        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85"
+                             alt="Siargao ocean scenery">
+
+                        <video muted loop playsinline preload="none">
+                            <source src="videos/siargao.mp4" type="video/mp4">
+                        </video>
+                    </span>
+
+                    <span class="island-name">SIARGAO</span>
+                    <span class="island-location">SURIGAO DEL NORTE</span>
+                </button>
+
+                <!-- BOHOL -->
+                <button class="island-card"
+                        type="button"
+                        data-island="Bohol"
+                        data-location="Bohol, Philippines"
+                        data-description="Visit the iconic Chocolate Hills, discover beautiful coastlines, and experience the wonders of nature.">
+
+                    <span class="island-shape">
+                        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85"
+                             alt="Bohol natural scenery">
+
+                        <video muted loop playsinline preload="none">
+                            <source src="videos/bohol.mp4" type="video/mp4">
+                        </video>
+                    </span>
+
+                    <span class="island-name">BOHOL</span>
+                    <span class="island-location">BOHOL</span>
+                </button>
+
+                <!-- CEBU -->
+                <button class="island-card"
+                        type="button"
+                        data-island="Cebu"
+                        data-location="Cebu, Philippines"
+                        data-description="Chase breathtaking waterfalls, explore vibrant marine life, and experience Cebu's rich culture.">
+
+                    <span class="island-shape">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85"
+                             alt="Cebu tropical water scenery">
+
+                        <video muted loop playsinline preload="none">
+                            <source src="videos/cebu.mp4" type="video/mp4">
+                        </video>
+                    </span>
+
+                    <span class="island-name">CEBU</span>
+                    <span class="island-location">CEBU</span>
+                </button>
+
+                <!-- SIQUIJOR -->
+                <button class="island-card"
+                        type="button"
+                        data-island="Siquijor"
+                        data-location="Siquijor, Philippines"
+                        data-description="Unwind on peaceful beaches, explore enchanting waterfalls, and discover the island's unique charm.">
+
+                    <span class="island-shape">
+                        <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=900&q=85"
+                             alt="Siquijor tropical beach scenery">
+
+                        <video muted loop playsinline preload="none">
+                            <source src="videos/siquijor.mp4" type="video/mp4">
+                        </video>
+                    </span>
+
+                    <span class="island-name">SIQUIJOR</span>
+                    <span class="island-location">SIQUIJOR</span>
+                </button>
+
+            </div>
+
+            <!-- ISLAND DETAILS -->
+            <div class="island-details" aria-live="polite">
+
+                <div class="details-text">
+                    <p class="details-label">EXPLORE THIS DESTINATION</p>
+
+                    <h2 id="selectedIslandName">EL NIDO</h2>
+
+                    <p id="selectedIslandLocation">
+                        PALAWAN, PHILIPPINES
+                    </p>
+
+                    <p id="selectedIslandDescription">
+                        Discover turquoise lagoons, hidden beaches, and towering
+                        limestone cliffs in one of the Philippines' most
+                        breathtaking destinations.
+                    </p>
+                </div>
+
+                <a href="packages.html"
+                   class="details-button"
+                   id="exploreSelected">
+                    VIEW TOUR PACKAGES <span>↗</span>
+                </a>
+
+            </div>
+
+            <p class="showcase-hint">
+                <span>✦</span> HOVER OVER AN ISLAND TO EXPLORE
+            </p>
+
+        </section>
+
+        <!-- ABOUT PREVIEW -->
+        <section class="info-section" id="about">
+
+            <p class="info-label">YOUR JOURNEY STARTS HERE</p>
+
+            <h2>GO WHERE THE <span>ISLAND CALLS.</span></h2>
+
+            <p>
+                IslaGo! is a travel planning and tour package service
+                that helps customers discover destinations and plan
+                convenient island getaways. Whether you're traveling
+                alone, with friends, or with family, we're here to
+                help make every journey memorable.
+            </p>
+
+            <a href="about.html" class="explore-button">
+                DISCOVER ISLAGO!
+            </a>
+
+        </section>
+
+        <!-- PACKAGES PREVIEW -->
+        <section class="info-section contact-section">
+
+            <p class="info-label">READY FOR YOUR NEXT ADVENTURE?</p>
+
+            <h2>FIND YOUR PERFECT <span>GETAWAY.</span></h2>
+
+            <p>
+                Explore our available tour packages and find the
+                perfect island experience for your next trip.
+            </p>
+
+            <a href="packages.html" class="explore-button">
+                EXPLORE TOUR PACKAGES
+            </a>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+
+            <img src="logo.png" alt="IslaGo!">
+
+            <p>Go Where the Island Calls.</p>
+
+            <span>© 2026 IslaGo! All Rights Reserved.</span>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
