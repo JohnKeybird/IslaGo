@@ -1,11 +1,12 @@
 
 /* =========================================
    ISLAGO! — BOOKING SYSTEM
+   Expanded Philippine Destination Database
 ========================================= */
 
 
 /* =========================================
-   PACKAGE PRICES AND CAPACITY
+   1. PACKAGE PRICES AND CAPACITY
 ========================================= */
 
 const packages = {
@@ -54,7 +55,10 @@ const packages = {
 
 
 /* =========================================
-   DESTINATION DATABASE
+   2. EXPANDED DESTINATION DATABASE
+
+   Homepage showcase destinations are separate.
+   This database controls BOOKABLE destinations.
 ========================================= */
 
 const destinations = {
@@ -67,53 +71,192 @@ const destinations = {
 
         "Palawan": [
             "El Nido",
+            "Coron",
             "Puerto Princesa",
             "San Vicente",
-            "Port Barton"
-        ],
-
-        "Busuanga": [
-            "Coron",
-            "Concepcion"
+            "Port Barton",
+            "Balabac",
+            "Cuyo Islands",
+            "Taytay",
+            "Linapacan"
         ],
 
         "Mindoro": [
             "Puerto Galera",
             "White Beach",
-            "Apo Reef"
+            "Apo Reef",
+            "Sablayan",
+            "Bulalacao",
+            "Tamaraw Falls"
         ],
 
         "Batanes": [
             "Basco",
-            "Sabtang",
-            "Itbayat"
+            "Sabtang Island",
+            "Itbayat Island",
+            "Mahatao",
+            "Ivana",
+            "Uyugan"
         ],
 
         "Masbate": [
             "Masbate City",
-            "Ticao Island"
+            "Ticao Island",
+            "Burias Island",
+            "Mandaon"
         ],
 
         "Camarines Sur": [
             "Caramoan",
-            "CWC"
+            "CWC",
+            "Lake Buhi",
+            "Atulayan Island",
+            "Nabua"
+        ],
+
+        "Camarines Norte": [
+            "Calaguas Islands",
+            "Mercedes Islands",
+            "Bagasbas Beach"
+        ],
+
+        "Albay": [
+            "Legazpi City",
+            "Mayon Volcano",
+            "Cagraray Island",
+            "Misibis Bay",
+            "Sumlang Lake"
+        ],
+
+        "Sorsogon": [
+            "Matnog",
+            "Subic Beach",
+            "Bulusan Lake",
+            "Donsol",
+            "Paguriran Island"
+        ],
+
+        "Catanduanes": [
+            "Puraran Beach",
+            "Binurong Point",
+            "Twin Rock Beach",
+            "Virac"
         ],
 
         "Quezon": [
             "Jomalig Island",
-            "Cagbalete Island"
+            "Cagbalete Island",
+            "Alibijaban Island",
+            "Borawan Island",
+            "Real",
+            "Puting Buhangin"
         ],
 
         "Batangas": [
             "Anilao",
             "Tingloy",
-            "Masasa Beach"
+            "Masasa Beach",
+            "Matabungkay",
+            "Nasugbu",
+            "Laiya",
+            "Calatagan",
+            "Fortune Island"
+        ],
+
+        "Cavite": [
+            "Tagaytay",
+            "Ternate",
+            "Maragondon",
+            "Corregidor Island"
+        ],
+
+        "Laguna": [
+            "Pagsanjan Falls",
+            "Pandin Lake",
+            "Sampaloc Lake",
+            "Caliraya Lake",
+            "Pila"
+        ],
+
+        "Rizal": [
+            "Tanay",
+            "Daranak Falls",
+            "Masungi Georeserve",
+            "Palo Alto Falls"
+        ],
+
+        "Aurora": [
+            "Baler",
+            "Dingalan",
+            "Dicasalarin Cove",
+            "Sabang Beach"
         ],
 
         "Zambales": [
             "Anawangin Cove",
             "Nagsasa Cove",
-            "Potipot Island"
+            "Potipot Island",
+            "Capones Island",
+            "Subic Bay",
+            "Pundaquit"
+        ],
+
+        "Pangasinan": [
+            "Hundred Islands",
+            "Bolinao",
+            "Patapat",
+            "Dasol",
+            "Cabongaoan Beach"
+        ],
+
+        "La Union": [
+            "San Juan",
+            "Urbiztondo Beach",
+            "Bauang",
+            "Tangadan Falls"
+        ],
+
+        "Ilocos Norte": [
+            "Pagudpud",
+            "Bangui Windmills",
+            "Paoay",
+            "Kapurpurawan Rock Formation",
+            "Saud Beach"
+        ],
+
+        "Ilocos Sur": [
+            "Vigan",
+            "Calle Crisologo",
+            "Santa Maria Church",
+            "Cabugao"
+        ],
+
+        "Benguet": [
+            "Baguio City",
+            "Camp John Hay",
+            "Mines View Park",
+            "Atok",
+            "Kabayan"
+        ],
+
+        "Ifugao": [
+            "Banaue Rice Terraces",
+            "Batad Rice Terraces",
+            "Hungduan",
+            "Mayoyao"
+        ],
+
+        "Bataan": [
+            "Las Casas Filipinas de Acuzar",
+            "Five Fingers Cove",
+            "Mt. Samat",
+            "Morong Beach"
+        ],
+
+        "Bulacan": [
+            "Biak-na-Bato",
+            "Bustos Dam",
+            "Angat River"
         ]
 
     },
@@ -127,7 +270,41 @@ const destinations = {
 
         "Aklan": [
             "Boracay",
-            "Malay"
+            "White Beach",
+            "Puka Beach",
+            "Diniwid Beach",
+            "Ariel's Point"
+        ],
+
+        "Antique": [
+            "Malalison Island",
+            "Seco Island",
+            "Mararison Island",
+            "Tibiao",
+            "Bugtong Bato Falls"
+        ],
+
+        "Capiz": [
+            "Roxas City",
+            "Baybay Beach",
+            "Mantalinga Island"
+        ],
+
+        "Iloilo": [
+            "Gigantes Islands",
+            "Isla de Gigantes",
+            "Guimbal",
+            "Miagao",
+            "Garinfarm",
+            "Sicogon Island"
+        ],
+
+        "Guimaras": [
+            "Alubihod Beach",
+            "Guisi Beach",
+            "Ave Maria Island",
+            "Taklong Island",
+            "Jordan"
         ],
 
         "Cebu": [
@@ -136,46 +313,84 @@ const destinations = {
             "Bantayan Island",
             "Malapascua Island",
             "Kawasan Falls",
-            "Mactan"
+            "Mactan",
+            "Camotes Islands",
+            "Sumilon Island",
+            "Sardine Run",
+            "Kota Beach"
         ],
 
         "Bohol": [
             "Panglao",
             "Chocolate Hills",
             "Loboc",
-            "Anda"
+            "Anda",
+            "Balicasag Island",
+            "Pamilacan Island",
+            "Danao Adventure Park",
+            "Alona Beach"
         ],
 
         "Siquijor": [
             "San Juan",
             "Cambugahay Falls",
-            "Salagdoong Beach"
+            "Salagdoong Beach",
+            "Paliton Beach",
+            "Lazi",
+            "Tubod Marine Sanctuary"
         ],
 
         "Negros Oriental": [
             "Dumaguete",
             "Apo Island",
-            "Dauin"
-        ],
-
-        "Iloilo": [
-            "Gigantes Islands",
-            "Isla de Gigantes"
-        ],
-
-        "Guimaras": [
-            "Alubihod Beach",
-            "Guisi Beach"
-        ],
-
-        "Leyte": [
-            "Kalanggaman Island",
-            "Tacloban"
+            "Dauin",
+            "Manjuyod Sandbar",
+            "Twin Lakes",
+            "Valencia"
         ],
 
         "Negros Occidental": [
             "Lakawon Island",
-            "Sipalay"
+            "Sipalay",
+            "Campomanes Bay",
+            "Danjugan Island",
+            "The Ruins"
+        ],
+
+        "Leyte": [
+            "Kalanggaman Island",
+            "Tacloban",
+            "San Juanico Bridge",
+            "Canigao Island",
+            "Cuatro Islas"
+        ],
+
+        "Southern Leyte": [
+            "Limasawa Island",
+            "Sogod Bay",
+            "Napantao Marine Sanctuary",
+            "Hinunangan"
+        ],
+
+        "Biliran": [
+            "Sambawan Island",
+            "Tinago Falls",
+            "Ulan-Ulan Falls",
+            "Maripipi Island"
+        ],
+
+        "Samar": [
+            "Sohoton Natural Bridge",
+            "Basey",
+            "Calbiga Caves",
+            "Marabut Marine Park"
+        ],
+
+        "Eastern Samar": [
+            "Calicoan Island",
+            "Guiuan",
+            "Homonhon Island",
+            "Linao Cave"
         ]
 
     },
@@ -191,37 +406,107 @@ const destinations = {
             "Siargao",
             "General Luna",
             "Cloud 9",
-            "Sugba Lagoon"
+            "Sugba Lagoon",
+            "Naked Island",
+            "Daku Island",
+            "Guyam Island",
+            "Magpupungko Rock Pools",
+            "Sohoton Cove"
         ],
 
         "Surigao del Sur": [
             "Hinatuan Enchanted River",
-            "Britania Islands"
+            "Britania Islands",
+            "Tinuy-an Falls",
+            "Cagwait White Beach",
+            "Bao-bao Falls"
         ],
 
         "Camiguin": [
             "White Island",
             "Mantigue Island",
-            "Katibawasan Falls"
+            "Katibawasan Falls",
+            "Tuasan Falls",
+            "Sunken Cemetery",
+            "Ardent Hot Spring"
         ],
 
-        "Davao": [
+        "Davao del Norte": [
             "Samal Island",
-            "Talicud Island"
+            "Kaputian Beach",
+            "Talikud Island",
+            "Hagimit Falls"
+        ],
+
+        "Davao Oriental": [
+            "Dahican Beach",
+            "Mati",
+            "Sleeping Dinosaur Island",
+            "Cape San Agustin"
+        ],
+
+        "Davao del Sur": [
+            "Mount Apo",
+            "Davao City",
+            "Eden Nature Park"
         ],
 
         "Misamis Oriental": [
-            "Initao"
+            "Initao",
+            "Mantianak Island",
+            "Macahambus Cave",
+            "Cagayan de Oro"
         ],
 
-        "Zamboanga": [
+        "Misamis Occidental": [
+            "Hoyohoy Highland Park",
+            "Ozamiz City",
+            "Panaon"
+        ],
+
+        "Bukidnon": [
+            "Dahilayan Adventure Park",
+            "Panimahawa Ridge",
+            "Lake Apo",
+            "Malaybalay"
+        ],
+
+        "Lanao del Norte": [
+            "Maria Cristina Falls",
+            "Tinago Falls",
+            "Iligan City"
+        ],
+
+        "Zamboanga del Norte": [
+            "Dakak Beach Resort",
+            "Dapitan City",
+            "Rizal Shrine"
+        ],
+
+        "Zamboanga City": [
             "Great Santa Cruz Island",
-            "Once Islas"
+            "Once Islas",
+            "Paseo del Mar",
+            "Pasonanca Park"
         ],
 
         "Dinagat Islands": [
             "San Jose",
-            "Basilisa"
+            "Basilisa",
+            "Lake Bababu",
+            "Pangabangan Island"
+        ],
+
+        "Agusan del Sur": [
+            "Agusan Marsh Wildlife Sanctuary",
+            "Lake Bababu"
+        ],
+
+        "Tawi-Tawi": [
+            "Bongao",
+            "Bud Bongao",
+            "Panampangan Island",
+            "Sibutu"
         ]
 
     }
@@ -230,7 +515,9 @@ const destinations = {
 
 
 /* =========================================
-   REGION PRICE MULTIPLIERS
+   3. REGION PRICE MULTIPLIERS
+
+   Existing pricing model preserved.
 ========================================= */
 
 const regionMultipliers = {
@@ -241,7 +528,7 @@ const regionMultipliers = {
 
 
 /* =========================================
-   GET FORM ELEMENTS
+   4. GET FORM ELEMENTS
 ========================================= */
 
 const bookingForm = document.getElementById("bookingForm");
@@ -258,7 +545,7 @@ const bookingMessage = document.getElementById("bookingMessage");
 
 
 /* =========================================
-   GET SUMMARY ELEMENTS
+   5. GET SUMMARY ELEMENTS
 ========================================= */
 
 const summaryPackage = document.getElementById("summaryPackage");
@@ -269,14 +556,14 @@ const summaryPrice = document.getElementById("summaryPrice");
 
 
 /* =========================================
-   CURRENT BOOKING PRICE
+   6. CURRENT BOOKING PRICE
 ========================================= */
 
 let calculatedPrice = 0;
 
 
 /* =========================================
-   DATE VALIDATION
+   7. DATE VALIDATION
 ========================================= */
 
 const today = new Date();
@@ -289,33 +576,54 @@ travelDateInput.min = localToday;
 
 
 /* =========================================
-   POPULATE ISLAND OPTIONS
+   8. RESET DESTINATION SELECTS
 ========================================= */
 
-regionSelect.addEventListener("change", function () {
-
-    const selectedRegion = this.value;
+function resetIslandSelect() {
 
     islandSelect.innerHTML =
         '<option value="">Select an island / province</option>';
+
+    islandSelect.disabled = true;
+
+    resetDestinationSelect();
+
+}
+
+
+function resetDestinationSelect() {
 
     destinationSelect.innerHTML =
         '<option value="">Select a destination</option>';
 
     destinationSelect.disabled = true;
 
-    if (!selectedRegion || !destinations[selectedRegion]) {
+}
 
-        islandSelect.disabled = true;
+
+/* =========================================
+   9. POPULATE ISLAND / PROVINCE OPTIONS
+========================================= */
+
+regionSelect.addEventListener("change", function () {
+
+    const selectedRegion = this.value;
+
+    resetIslandSelect();
+
+    if (!selectedRegion || !destinations[selectedRegion]) {
 
         updateSummary();
 
         return;
+
     }
 
-    islandSelect.disabled = false;
+    const availableIslands = Object.keys(
+        destinations[selectedRegion]
+    );
 
-    Object.keys(destinations[selectedRegion]).forEach(island => {
+    availableIslands.forEach(island => {
 
         const option = document.createElement("option");
 
@@ -326,13 +634,15 @@ regionSelect.addEventListener("change", function () {
 
     });
 
+    islandSelect.disabled = false;
+
     updateSummary();
 
 });
 
 
 /* =========================================
-   POPULATE SPECIFIC DESTINATIONS
+   10. POPULATE SPECIFIC DESTINATIONS
 ========================================= */
 
 islandSelect.addEventListener("change", function () {
@@ -340,21 +650,24 @@ islandSelect.addEventListener("change", function () {
     const selectedRegion = regionSelect.value;
     const selectedIsland = this.value;
 
-    destinationSelect.innerHTML =
-        '<option value="">Select a destination</option>';
+    resetDestinationSelect();
 
-    if (!selectedRegion || !selectedIsland) {
-
-        destinationSelect.disabled = true;
+    if (
+        !selectedRegion ||
+        !selectedIsland ||
+        !destinations[selectedRegion][selectedIsland]
+    ) {
 
         updateSummary();
 
         return;
+
     }
 
-    destinationSelect.disabled = false;
+    const availablePlaces =
+        destinations[selectedRegion][selectedIsland];
 
-    destinations[selectedRegion][selectedIsland].forEach(place => {
+    availablePlaces.forEach(place => {
 
         const option = document.createElement("option");
 
@@ -365,13 +678,15 @@ islandSelect.addEventListener("change", function () {
 
     });
 
+    destinationSelect.disabled = false;
+
     updateSummary();
 
 });
 
 
 /* =========================================
-   CALCULATE PACKAGE PRICE
+   11. CALCULATE PACKAGE PRICE
 ========================================= */
 
 function calculatePrice() {
@@ -396,7 +711,7 @@ function calculatePrice() {
 
 
 /* =========================================
-   FORMAT CURRENCY
+   12. FORMAT CURRENCY
 ========================================= */
 
 function formatCurrency(amount) {
@@ -407,7 +722,7 @@ function formatCurrency(amount) {
 
 
 /* =========================================
-   UPDATE BOOKING SUMMARY
+   13. UPDATE BOOKING SUMMARY
 ========================================= */
 
 function updateSummary() {
@@ -467,7 +782,7 @@ function updateSummary() {
 
 
 /* =========================================
-   PACKAGE CAPACITY
+   14. PACKAGE CAPACITY
 ========================================= */
 
 packageSelect.addEventListener("change", function () {
@@ -496,7 +811,7 @@ packageSelect.addEventListener("change", function () {
 
 
 /* =========================================
-   SUMMARY EVENT LISTENERS
+   15. SUMMARY EVENT LISTENERS
 ========================================= */
 
 regionSelect.addEventListener("change", updateSummary);
@@ -509,7 +824,7 @@ travelDateInput.addEventListener("change", updateSummary);
 
 
 /* =========================================
-   LOAD PACKAGE FROM URL
+   16. LOAD PACKAGE FROM URL
 ========================================= */
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -543,14 +858,14 @@ if (packageFromUrl && packageNameToValue[packageFromUrl]) {
 
 
 /* =========================================
-   INITIAL SUMMARY
+   17. INITIAL SUMMARY
 ========================================= */
 
 updateSummary();
 
 
 /* =========================================
-   SUBMIT BOOKING
+   18. SUBMIT BOOKING
 ========================================= */
 
 bookingForm.addEventListener("submit", function (event) {

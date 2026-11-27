@@ -4,21 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>IslaGo! | Go Where the Island Calls</title>
+
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-design.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <!-- LOADING SCREEN -->
+    <!-- =====================================
+         LOADING SCREEN
+    ====================================== -->
+
     <div id="loaderScreen">
+
         <div class="loader-content">
+
             <div class="loader-brand">
                 <img src="logo.png" alt="IslaGo Travel Logo">
             </div>
 
             <div class="travel-scene">
+
                 <div class="cloud cloud-one"></div>
                 <div class="cloud cloud-two"></div>
+
                 <div class="airplane">✈</div>
 
                 <div class="island">
@@ -27,288 +42,324 @@
                 </div>
 
                 <div class="ocean"></div>
+
             </div>
 
             <div class="loader-footer">
+
                 <p>PREPARING YOUR ISLAND ESCAPE</p>
+
                 <div class="loading-track">
                     <div class="loading-progress"></div>
                 </div>
+
                 <span class="loading-percent">0%</span>
+
             </div>
+
         </div>
+
     </div>
 
-    <!-- MAIN WEBSITE -->
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
     <main id="mainContent">
 
         <!-- NAVIGATION -->
-        <header class="navbar">
-            <a href="index.html" class="nav-brand">
+
+        <header class="navbar ig-navbar">
+
+            <a href="index.html" class="nav-logo">
                 <img src="logo.png" alt="IslaGo!">
             </a>
 
-            <button class="menu-toggle" id="menuToggle"
-                    aria-label="Open navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button id="menuToggle" aria-label="Toggle navigation">
+                ☰
             </button>
 
             <nav class="nav-links" id="navLinks">
                 <a href="index.html" class="nav-link active">Home</a>
-                <a href="#destinations" class="nav-link">Destinations</a>
                 <a href="packages.html" class="nav-link">Packages</a>
+                <a href="booking.html" class="nav-link">Book a Tour</a>
                 <a href="about.html" class="nav-link">About</a>
-                <a href="about.html#contact"
-                   class="nav-link nav-contact">Contact</a>
+                <a href="about.html#contact" class="nav-link nav-contact">Contact</a>
             </nav>
+
         </header>
 
-        <!-- SEVEN-ISLAND SHOWCASE -->
-        <section class="archipelago-section" id="home">
 
-            <div class="showcase-heading" id="destinations">
-                <p class="showcase-label">DISCOVER THE PHILIPPINES</p>
+        <!-- =====================================
+             CINEMATIC HERO
+        ====================================== -->
 
-                <h1>FIND YOUR <span>ISLAND.</span></h1>
+        <section class="ig-hero" id="home">
 
-                <p class="showcase-subtitle">
-                    Seven destinations. Countless adventures.
-                    Choose an island and let the journey begin.
-                </p>
-            </div>
+            <div class="ig-hero-experience">
 
-            <div class="archipelago">
+                <!-- BACKGROUND VIDEO -->
 
-                <!-- EL NIDO -->
-                <button class="island-card"
-                        type="button"
-                        data-island="El Nido"
-                        data-location="Palawan, Philippines"
-                        data-description="Discover turquoise lagoons, hidden beaches, and towering limestone cliffs in one of the Philippines' most breathtaking destinations.">
+                <video
+                    id="heroVideo"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    poster="images/el-nido.png">
 
-                    <span class="island-shape">
-                        <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=85"
-                             alt="El Nido island scenery">
+                    <source src="videos/el-nido.mp4" type="video/mp4">
 
-                        <video muted loop playsinline preload="none">
-                            <source src="videos/el-nido.mp4" type="video/mp4">
-                        </video>
-                    </span>
+                </video>
 
-                    <span class="island-name">EL NIDO</span>
-                    <span class="island-location">PALAWAN</span>
-                </button>
 
-                <!-- CORON -->
-                <button class="island-card"
-                        type="button"
-                        data-island="Coron"
-                        data-location="Palawan, Philippines"
-                        data-description="Explore crystal-clear lakes, dramatic limestone formations, and unforgettable underwater adventures.">
+                <!-- LEFT SIDE DESTINATION INFORMATION -->
 
-                    <span class="island-shape">
-                        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85"
-                             alt="Coron tropical scenery">
+                <div class="ig-hero-content">
 
-                        <video muted loop playsinline preload="none">
-                            <source src="videos/coron.mp4" type="video/mp4">
-                        </video>
-                    </span>
+                    <div class="ig-experience-copy">
 
-                    <span class="island-name">CORON</span>
-                    <span class="island-location">PALAWAN</span>
-                </button>
+                        <span id="featureLocation">
+                            PALAWAN, PHILIPPINES
+                        </span>
 
-                <!-- BORACAY -->
-                <button class="island-card"
-                        type="button"
-                        data-island="Boracay"
-                        data-location="Aklan, Philippines"
-                        data-description="Relax on powdery white beaches, swim in clear waters, and enjoy spectacular island sunsets.">
+                        <h1 id="featureName">
+                            El Nido
+                        </h1>
 
-                    <span class="island-shape">
-                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85"
-                             alt="Boracay beach scenery">
+                        <p id="featureDescription">
+                            Discover turquoise lagoons, hidden beaches,
+                            and towering limestone cliffs in one of the
+                            Philippines' most breathtaking destinations.
+                        </p>
 
-                        <video muted loop playsinline preload="none">
-                            <source src="videos/boracay.mp4" type="video/mp4">
-                        </video>
-                    </span>
+                        <span id="featureCount">
+                            01 / 07
+                        </span>
 
-                    <span class="island-name">BORACAY</span>
-                    <span class="island-location">AKLAN</span>
-                </button>
+                    </div>
 
-                <!-- SIARGAO -->
-                <button class="island-card"
-                        type="button"
-                        data-island="Siargao"
-                        data-location="Surigao del Norte, Philippines"
-                        data-description="Ride world-class waves, discover tropical lagoons, and experience the relaxed rhythm of island life.">
+                    <div class="hero-actions">
+                        <a href="packages.html" class="ig-btn">
+                            EXPLORE PACKAGES <span>↗</span>
+                        </a>
+                    </div>
 
-                    <span class="island-shape">
-                        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85"
-                             alt="Siargao ocean scenery">
-
-                        <video muted loop playsinline preload="none">
-                            <source src="videos/siargao.mp4" type="video/mp4">
-                        </video>
-                    </span>
-
-                    <span class="island-name">SIARGAO</span>
-                    <span class="island-location">SURIGAO DEL NORTE</span>
-                </button>
-
-                <!-- BOHOL -->
-                <button class="island-card"
-                        type="button"
-                        data-island="Bohol"
-                        data-location="Bohol, Philippines"
-                        data-description="Visit the iconic Chocolate Hills, discover beautiful coastlines, and experience the wonders of nature.">
-
-                    <span class="island-shape">
-                        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85"
-                             alt="Bohol natural scenery">
-
-                        <video muted loop playsinline preload="none">
-                            <source src="videos/bohol.mp4" type="video/mp4">
-                        </video>
-                    </span>
-
-                    <span class="island-name">BOHOL</span>
-                    <span class="island-location">BOHOL</span>
-                </button>
-
-                <!-- CEBU -->
-                <button class="island-card"
-                        type="button"
-                        data-island="Cebu"
-                        data-location="Cebu, Philippines"
-                        data-description="Chase breathtaking waterfalls, explore vibrant marine life, and experience Cebu's rich culture.">
-
-                    <span class="island-shape">
-                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85"
-                             alt="Cebu tropical water scenery">
-
-                        <video muted loop playsinline preload="none">
-                            <source src="videos/cebu.mp4" type="video/mp4">
-                        </video>
-                    </span>
-
-                    <span class="island-name">CEBU</span>
-                    <span class="island-location">CEBU</span>
-                </button>
-
-                <!-- SIQUIJOR -->
-                <button class="island-card"
-                        type="button"
-                        data-island="Siquijor"
-                        data-location="Siquijor, Philippines"
-                        data-description="Unwind on peaceful beaches, explore enchanting waterfalls, and discover the island's unique charm.">
-
-                    <span class="island-shape">
-                        <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=900&q=85"
-                             alt="Siquijor tropical beach scenery">
-
-                        <video muted loop playsinline preload="none">
-                            <source src="videos/siquijor.mp4" type="video/mp4">
-                        </video>
-                    </span>
-
-                    <span class="island-name">SIQUIJOR</span>
-                    <span class="island-location">SIQUIJOR</span>
-                </button>
-
-            </div>
-
-            <!-- ISLAND DETAILS -->
-            <div class="island-details" aria-live="polite">
-
-                <div class="details-text">
-                    <p class="details-label">EXPLORE THIS DESTINATION</p>
-
-                    <h2 id="selectedIslandName">EL NIDO</h2>
-
-                    <p id="selectedIslandLocation">
-                        PALAWAN, PHILIPPINES
-                    </p>
-
-                    <p id="selectedIslandDescription">
-                        Discover turquoise lagoons, hidden beaches, and towering
-                        limestone cliffs in one of the Philippines' most
-                        breathtaking destinations.
-                    </p>
                 </div>
 
-                <a href="packages.html"
-                   class="details-button"
-                   id="exploreSelected">
-                    VIEW TOUR PACKAGES <span>↗</span>
-                </a>
+
+                <!-- DESTINATION SHOWCASE -->
+
+                <div class="ig-destination-experience" id="destinations">
+
+                    <div class="ig-destination-heading">
+
+                        <h2>EXPLORE DESTINATIONS</h2>
+
+                        <p>
+                            Discover your next island escape
+                        </p>
+
+                    </div>
+
+
+                    <div class="ig-destination-list" id="destinationList">
+
+                        <!-- EL NIDO -->
+
+                        <button
+                            class="ig-destination-card active"
+                            type="button"
+                            data-name="El Nido"
+                            data-location="PALAWAN, PHILIPPINES"
+                            data-description="Discover turquoise lagoons, hidden beaches, and towering limestone cliffs in one of the Philippines' most breathtaking destinations."
+                            data-video="videos/el-nido.mp4"
+                            data-image="images/el-nido.png"
+                            aria-pressed="true">
+
+                            <img src="images/el-nido.png" alt="El Nido">
+
+                            <span class="ig-card-number">01</span>
+
+                            <div class="ig-card-info">
+                                <span class="ig-card-name">El Nido</span>
+                                <span class="ig-card-arrow">↗</span>
+                            </div>
+
+                        </button>
+
+
+                        <!-- CORON -->
+
+                        <button
+                            class="ig-destination-card"
+                            type="button"
+                            data-name="Coron"
+                            data-location="PALAWAN, PHILIPPINES"
+                            data-description="Explore crystal-clear lakes, dramatic limestone formations, and unforgettable underwater adventures."
+                            data-video="videos/coron.mp4"
+                            data-image="images/coron.png"
+                            aria-pressed="false">
+
+                            <img src="images/coron.png" alt="Coron">
+
+                            <span class="ig-card-number">02</span>
+
+                            <div class="ig-card-info">
+                                <span class="ig-card-name">Coron</span>
+                                <span class="ig-card-arrow">↗</span>
+                            </div>
+
+                        </button>
+
+
+                        <!-- BORACAY -->
+
+                        <button
+                            class="ig-destination-card"
+                            type="button"
+                            data-name="Boracay"
+                            data-location="AKLAN, PHILIPPINES"
+                            data-description="Relax on powdery white beaches, swim in clear waters, and enjoy spectacular island sunsets."
+                            data-video="videos/boracay.mp4"
+                            data-image="images/boracay.png"
+                            aria-pressed="false">
+
+                            <img src="images/boracay.png" alt="Boracay">
+
+                            <span class="ig-card-number">03</span>
+
+                            <div class="ig-card-info">
+                                <span class="ig-card-name">Boracay</span>
+                                <span class="ig-card-arrow">↗</span>
+                            </div>
+
+                        </button>
+
+
+                        <!-- SIARGAO -->
+
+                        <button
+                            class="ig-destination-card"
+                            type="button"
+                            data-name="Siargao"
+                            data-location="SURIGAO DEL NORTE, PHILIPPINES"
+                            data-description="Ride world-class waves, discover tropical lagoons, and experience the relaxed rhythm of island life."
+                            data-video="videos/siargao.mp4"
+                            data-image="images/siargao.png"
+                            aria-pressed="false">
+
+                            <img src="images/siargao.png" alt="Siargao">
+
+                            <span class="ig-card-number">04</span>
+
+                            <div class="ig-card-info">
+                                <span class="ig-card-name">Siargao</span>
+                                <span class="ig-card-arrow">↗</span>
+                            </div>
+
+                        </button>
+
+
+                        <!-- BOHOL -->
+
+                        <button
+                            class="ig-destination-card"
+                            type="button"
+                            data-name="Bohol"
+                            data-location="BOHOL, PHILIPPINES"
+                            data-description="Visit the iconic Chocolate Hills, discover beautiful coastlines, and experience the wonders of nature."
+                            data-video="videos/bohol.mp4"
+                            data-image="images/bohol.png"
+                            aria-pressed="false">
+
+                            <img src="images/bohol.png" alt="Bohol">
+
+                            <span class="ig-card-number">05</span>
+
+                            <div class="ig-card-info">
+                                <span class="ig-card-name">Bohol</span>
+                                <span class="ig-card-arrow">↗</span>
+                            </div>
+
+                        </button>
+
+
+                        <!-- CEBU -->
+
+                        <button
+                            class="ig-destination-card"
+                            type="button"
+                            data-name="Cebu"
+                            data-location="CEBU, PHILIPPINES"
+                            data-description="Chase breathtaking waterfalls, explore vibrant marine life, and experience Cebu's rich culture."
+                            data-video="videos/cebu.mp4"
+                            data-image="images/cebu.png"
+                            aria-pressed="false">
+
+                            <img src="images/cebu.png" alt="Cebu">
+
+                            <span class="ig-card-number">06</span>
+
+                            <div class="ig-card-info">
+                                <span class="ig-card-name">Cebu</span>
+                                <span class="ig-card-arrow">↗</span>
+                            </div>
+
+                        </button>
+
+
+                        <!-- SIQUIJOR -->
+
+                        <button
+                            class="ig-destination-card"
+                            type="button"
+                            data-name="Siquijor"
+                            data-location="SIQUIJOR, PHILIPPINES"
+                            data-description="Unwind on peaceful beaches, explore enchanting waterfalls, and discover the island's unique charm."
+                            data-video="videos/siquijor.mp4"
+                            data-image="images/siquijor.png"
+                            aria-pressed="false">
+
+                            <img src="images/siquijor.png" alt="Siquijor">
+
+                            <span class="ig-card-number">07</span>
+
+                            <div class="ig-card-info">
+                                <span class="ig-card-name">Siquijor</span>
+                                <span class="ig-card-arrow">↗</span>
+                            </div>
+
+                        </button>
+
+                    </div>
+
+                </div>
 
             </div>
 
-            <p class="showcase-hint">
-                <span>✦</span> HOVER OVER AN ISLAND TO EXPLORE
-            </p>
-
         </section>
 
-        <!-- ABOUT PREVIEW -->
-        <section class="info-section" id="about">
-
-            <p class="info-label">YOUR JOURNEY STARTS HERE</p>
-
-            <h2>GO WHERE THE <span>ISLAND CALLS.</span></h2>
-
-            <p>
-                IslaGo! is a travel planning and tour package service
-                that helps customers discover destinations and plan
-                convenient island getaways. Whether you're traveling
-                alone, with friends, or with family, we're here to
-                help make every journey memorable.
-            </p>
-
-            <a href="about.html" class="explore-button">
-                DISCOVER ISLAGO!
-            </a>
-
-        </section>
-
-        <!-- PACKAGES PREVIEW -->
-        <section class="info-section contact-section">
-
-            <p class="info-label">READY FOR YOUR NEXT ADVENTURE?</p>
-
-            <h2>FIND YOUR PERFECT <span>GETAWAY.</span></h2>
-
-            <p>
-                Explore our available tour packages and find the
-                perfect island experience for your next trip.
-            </p>
-
-            <a href="packages.html" class="explore-button">
-                EXPLORE TOUR PACKAGES
-            </a>
-
-        </section>
 
         <!-- FOOTER -->
-        <footer class="site-footer">
 
-            <img src="logo.png" alt="IslaGo!">
+        <footer class="ig-footer">
 
-            <p>Go Where the Island Calls.</p>
-
-            <span>© 2026 IslaGo! All Rights Reserved.</span>
+            <div class="ig-footer-bottom">
+                © 2026 IslaGo! All Rights Reserved.
+            </div>
 
         </footer>
 
     </main>
 
+
+    <!-- JAVASCRIPT -->
+
     <script src="script.js"></script>
+    <script src="home-design.js"></script>
 
 </body>
 </html>

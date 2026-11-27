@@ -1,0 +1,1090 @@
+
+/* =========================================================
+   ISLAGO! — CINEMATIC HOME DESIGN
+   File: home-design.css
+   ========================================================= */
+
+:root {
+    --ig-ink: #102b32;
+    --ig-deep: #071b20;
+    --ig-orange: #f28c45;
+    --ig-gold: #ffc078;
+    --ig-cream: #fff8ed;
+    --ig-white: #ffffff;
+    --ig-muted: rgba(255, 255, 255, 0.75);
+    --ig-glass: rgba(255, 255, 255, 0.12);
+    --ig-border: rgba(255, 255, 255, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ig-deep);
+    color: var(--ig-white);
+    font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+/* =========================
+   NAVIGATION
+   ========================= */
+
+.ig-navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 25px 7%;
+    background: linear-gradient(180deg, rgba(0,0,0,.48), transparent);
+}
+
+.ig-navbar .logo,
+.ig-navbar .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ig-navbar img {
+    width: auto;
+    max-height: 48px;
+    object-fit: contain;
+}
+
+.ig-navbar .nav-links,
+.ig-navbar #navLinks {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.ig-navbar a {
+    color: var(--ig-white);
+    font-size: .9rem;
+    font-weight: 500;
+    transition: color .3s ease;
+}
+
+.ig-navbar a:hover,
+.ig-navbar a.active {
+    color: var(--ig-gold);
+}
+
+.ig-navbar .nav-link {
+    position: relative;
+}
+
+.ig-navbar .nav-link::after {
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--ig-orange);
+    content: "";
+    transition: width .3s ease;
+}
+
+.ig-navbar .nav-link:hover::after,
+.ig-navbar .nav-link.active::after {
+    width: 100%;
+}
+
+#menuToggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 1.8rem;
+}
+
+/* =========================
+   HERO SECTION
+   ========================= */
+
+.ig-hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #102b32;
+}
+
+.ig-hero-experience {
+    position: relative;
+    display: block;
+    min-height: 100vh;
+    padding: 150px 7% 45px;
+}
+
+/* Background video layers */
+
+#heroVideo,
+.ig-video-layer {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    background: #102b32;
+    opacity: 1;
+    transition: opacity 1.1s cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
+    will-change: opacity;
+}
+
+/* Cinematic overlay */
+
+.ig-hero::before {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4,19,23,.82) 0%,
+            rgba(4,19,23,.48) 42%,
+            rgba(4,19,23,.12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(4,19,23,.88) 0%,
+            transparent 65%
+        );
+    content: "";
+    pointer-events: none;
+}
+
+.ig-hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,.04);
+    content: "";
+    pointer-events: none;
+}
+
+/* =========================
+   DESTINATION EXPANSION LAYER
+   ========================= */
+
+/*
+   The temporary expanding card is placed above the video
+   but below the hero text and destination carousel.
+*/
+
+.ig-expansion-clone {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(255,255,255,.25);
+    background: #102b32;
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+    pointer-events: none;
+    will-change: top, left, width, height, opacity, border-radius;
+}
+
+.ig-expansion-clone img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+.ig-expansion-clone::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4,19,23,.55),
+            rgba(4,19,23,.08)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(3,16,19,.65),
+            transparent 65%
+        );
+    content: "";
+}
+
+.ig-expansion-clone .ig-card-number {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    font-size: .9rem;
+}
+
+.ig-expansion-clone .ig-card-info {
+    position: relative;
+    z-index: 1;
+}
+
+.ig-expansion-clone .ig-card-name {
+    color: white;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.ig-expansion-clone .ig-card-arrow {
+    display: none;
+}
+
+/* =========================
+   HERO CONTENT — LEFT SIDE
+   ========================= */
+
+.ig-hero-content {
+    position: absolute;
+    z-index: 2;
+    left: 7%;
+    bottom: 260px;
+    width: min(560px, 42%);
+    margin: 0;
+}
+
+.ig-hero-content .eyebrow,
+.ig-hero-content .subtitle,
+.ig-hero-content .hero-label {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--ig-gold);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.ig-hero-content h1,
+#featureName {
+    max-width: 700px;
+    margin: 0 0 20px;
+    color: var(--ig-white);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: -3px;
+    text-shadow: 0 5px 25px rgba(0,0,0,.25);
+}
+
+.ig-hero-content p,
+#featureDescription {
+    max-width: 530px;
+    margin: 0 0 28px;
+    color: var(--ig-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+#featureLocation {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--ig-gold);
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#featureCount {
+    display: inline-block;
+    margin-top: 8px;
+    color: rgba(255,255,255,.7);
+    font-size: .8rem;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   DESTINATION TEXT ANIMATION
+   ========================= */
+
+.ig-experience-copy.is-changing {
+    animation: igCopyEnter .8s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.ig-experience-copy.is-changing #featureLocation {
+    animation: igDetailEnter .65s .04s ease both;
+}
+
+.ig-experience-copy.is-changing #featureName {
+    animation: igDetailEnter .7s .1s ease both;
+}
+
+.ig-experience-copy.is-changing #featureDescription {
+    animation: igDetailEnter .7s .17s ease both;
+}
+
+.ig-experience-copy.is-changing #featureCount {
+    animation: igDetailEnter .65s .23s ease both;
+}
+
+.ig-experience-copy.is-entering {
+    animation: igFadeUp .7s ease both;
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.ig-btn,
+.ig-hero-content .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 27px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: var(--ig-orange);
+    color: #17272a;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    transition:
+        background .3s ease,
+        color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.ig-btn:hover,
+.ig-hero-content .btn:hover {
+    transform: translateY(-3px);
+    background: var(--ig-gold);
+    box-shadow: 0 10px 30px rgba(242,140,69,.25);
+}
+
+/* =========================
+   DESTINATION CAROUSEL
+   ========================= */
+
+.ig-destination-experience {
+    position: absolute;
+    right: 7%;
+    bottom: 45px;
+    z-index: 10;
+    width: 58%;
+    margin: 0;
+}
+
+.ig-destination-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+.ig-destination-heading h2 {
+    margin: 0;
+    color: var(--ig-white);
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ig-destination-heading p {
+    margin: 0;
+    color: rgba(255,255,255,.65);
+    font-size: .75rem;
+}
+
+.ig-destination-list {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-height: 155px;
+}
+
+/* Five cards visible on desktop */
+
+@media (min-width: 769px) {
+    .ig-destination-card:nth-child(n + 6) {
+        display: none;
+    }
+}
+
+/* Individual destination card */
+
+.ig-destination-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+    min-height: 155px;
+    padding: 17px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    background: rgba(255,255,255,.08);
+    color: white;
+    text-align: left;
+    transition:
+        flex .65s cubic-bezier(.22, 1, .36, 1),
+        border-color .4s ease,
+        transform .4s ease,
+        opacity .4s ease,
+        box-shadow .4s ease;
+    will-change: transform;
+}
+
+.ig-destination-card img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+        transform .8s cubic-bezier(.22, 1, .36, 1),
+        filter .6s ease;
+}
+
+.ig-destination-card::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        0deg,
+        rgba(3,16,19,.9) 0%,
+        rgba(3,16,19,.2) 75%
+    );
+    content: "";
+    transition: background .5s ease;
+}
+
+.ig-destination-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--ig-gold);
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.ig-destination-card:hover img {
+    transform: scale(1.07);
+}
+
+.ig-destination-card.active {
+    flex: 1.15 1 0;
+    border-color: var(--ig-orange);
+    box-shadow:
+        0 0 0 1px var(--ig-orange),
+        0 8px 25px rgba(242,140,69,.18);
+}
+
+.ig-destination-card.active img {
+    transform: scale(1.045);
+}
+
+.ig-destination-card.active::before {
+    background: linear-gradient(
+        0deg,
+        rgba(3,16,19,.95) 0%,
+        rgba(3,16,19,.12) 100%
+    );
+}
+
+/* Card labels */
+
+.ig-card-number {
+    position: absolute;
+    top: 13px;
+    left: 15px;
+    color: rgba(255,255,255,.8);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.ig-card-info {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+}
+
+.ig-card-name {
+    margin: 0;
+    color: white;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ig-card-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    color: white;
+    font-size: .9rem;
+    transition:
+        background .35s ease,
+        color .35s ease,
+        transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.ig-destination-card:hover .ig-card-arrow,
+.ig-destination-card.active .ig-card-arrow {
+    transform: rotate(45deg);
+    border-color: var(--ig-orange);
+    background: var(--ig-orange);
+    color: var(--ig-deep);
+}
+
+/* =========================
+   VIDEO CONTROLS
+   ========================= */
+
+.ig-video-controls {
+    position: absolute;
+    top: 50%;
+    right: 7%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateY(-50%);
+}
+
+.ig-video-controls button,
+#heroVideoToggle,
+#heroMuteToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--ig-border);
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 1rem;
+    backdrop-filter: blur(12px);
+    transition: all .3s ease;
+}
+
+.ig-video-controls button:hover,
+#heroVideoToggle:hover,
+#heroMuteToggle:hover {
+    border-color: var(--ig-orange);
+    background: var(--ig-orange);
+    color: var(--ig-deep);
+}
+
+/* =========================
+   ABOUT / STORY SECTION
+   ========================= */
+
+.ig-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    padding: 110px 9%;
+    background: var(--ig-cream);
+    color: var(--ig-ink);
+}
+
+.ig-story-content {
+    max-width: 570px;
+}
+
+.ig-story-content .eyebrow,
+.ig-story-content .subtitle {
+    color: #bd713a;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ig-story-content h2 {
+    margin: 15px 0 20px;
+    font-size: clamp(2rem,4vw,3.5rem);
+    line-height: 1.1;
+}
+
+.ig-story-content p {
+    color: #5d6b6b;
+    font-size: .95rem;
+    line-height: 1.9;
+}
+
+.ig-story-image {
+    position: relative;
+    min-height: 400px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.ig-story-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ig-story-image span {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    text-shadow: 0 2px 10px rgba(0,0,0,.6);
+}
+
+/* =========================
+   PACKAGES CTA
+   ========================= */
+
+.ig-packages-cta {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 390px;
+    padding: 70px 8%;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(5,25,30,.78),rgba(5,25,30,.78)),
+        url("images/bohol.png") center / cover no-repeat;
+    text-align: center;
+}
+
+.ig-packages-cta h2 {
+    max-width: 750px;
+    margin: 0 0 15px;
+    color: white;
+    font-size: clamp(2rem,5vw,3.8rem);
+    line-height: 1.1;
+}
+
+.ig-packages-cta p {
+    max-width: 600px;
+    margin: 0 0 28px;
+    color: rgba(255,255,255,.8);
+    line-height: 1.8;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.ig-footer {
+    padding: 55px 7% 25px;
+    background: #061519;
+    color: white;
+}
+
+.ig-footer-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+.ig-footer h3 {
+    margin-top: 0;
+    font-size: 1rem;
+}
+
+.ig-footer p,
+.ig-footer a {
+    color: rgba(255,255,255,.65);
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+.ig-footer a:hover {
+    color: var(--ig-gold);
+}
+
+.ig-footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.5);
+    font-size: .75rem;
+    text-align: center;
+}
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+
+@keyframes igFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes igCopyEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(17px);
+        filter: blur(3px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes igDetailEnter {
+    from {
+        opacity: 0;
+        transform: translateY(13px);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE — TABLET
+   ========================= */
+
+@media (max-width: 1024px) {
+    .ig-hero-experience {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .ig-hero-content {
+        left: 5%;
+        bottom: 250px;
+        width: 48%;
+    }
+
+    .ig-destination-experience {
+        right: 5%;
+        width: 65%;
+    }
+
+    .ig-destination-list {
+        gap: 9px;
+    }
+
+    .ig-destination-card {
+        min-height: 135px;
+        padding: 12px;
+    }
+
+    .ig-card-name {
+        font-size: .82rem;
+    }
+
+    .ig-story {
+        gap: 40px;
+        padding: 85px 6%;
+    }
+}
+
+/* =========================
+   RESPONSIVE — MOBILE
+   ========================= */
+
+@media (max-width: 768px) {
+    .ig-navbar {
+        padding: 18px 5%;
+    }
+
+    #menuToggle {
+        display: block;
+        position: relative;
+        z-index: 110;
+    }
+
+    .ig-navbar #navLinks {
+        position: absolute;
+        top: 75px;
+        right: 5%;
+        left: 5%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px;
+        border: 1px solid var(--ig-border);
+        border-radius: 10px;
+        background: rgba(5,25,30,.96);
+        backdrop-filter: blur(15px);
+    }
+
+    .ig-navbar #navLinks.active {
+        display: flex;
+    }
+
+    .ig-navbar #navLinks a {
+        padding: 13px 10px;
+    }
+
+    .ig-hero-experience {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 100svh;
+        padding: 115px 5% 25px;
+    }
+
+    .ig-hero-content {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: 100%;
+        margin-top: auto;
+        margin-bottom: 30px;
+    }
+
+    .ig-hero-content h1,
+    #featureName {
+        font-size: clamp(2.8rem,12vw,4.5rem);
+        letter-spacing: -1.5px;
+    }
+
+    .ig-hero-content p,
+    #featureDescription {
+        max-width: 100%;
+        font-size: .88rem;
+        line-height: 1.65;
+    }
+
+    .ig-hero::before {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(4,19,23,.95) 0%,
+                rgba(4,19,23,.35) 65%,
+                rgba(4,19,23,.4) 100%
+            );
+    }
+
+    .ig-destination-experience {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .ig-destination-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .ig-destination-list {
+        min-height: 120px;
+        gap: 9px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 3px 2px 12px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .ig-destination-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* All seven cards remain available on mobile. */
+
+    .ig-destination-card:nth-child(n + 6) {
+        display: flex;
+    }
+
+    .ig-destination-card {
+        flex: 0 0 145px;
+        min-height: 115px;
+        scroll-snap-align: center;
+    }
+
+    .ig-destination-card.active {
+        flex-basis: 165px;
+    }
+
+    .ig-card-name {
+        font-size: .85rem;
+    }
+
+    .ig-card-arrow {
+        width: 26px;
+        height: 26px;
+    }
+
+    .ig-video-controls {
+        top: 105px;
+        right: 5%;
+        flex-direction: row;
+        transform: none;
+    }
+
+    .ig-video-controls button,
+    #heroVideoToggle,
+    #heroMuteToggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .ig-story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 70px 7%;
+    }
+
+    .ig-story-image {
+        min-height: 300px;
+    }
+
+    .ig-footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* =========================
+   RESPONSIVE — SMALL MOBILE
+   ========================= */
+
+@media (max-width: 420px) {
+    .ig-hero-experience {
+        padding-top: 105px;
+    }
+
+    .ig-hero-content {
+        margin-bottom: 25px;
+    }
+
+    .ig-hero-content h1,
+    #featureName {
+        font-size: 2.7rem;
+    }
+
+    .ig-destination-card {
+        flex-basis: 125px;
+        min-height: 105px;
+    }
+
+    .ig-destination-card.active {
+        flex-basis: 145px;
+    }
+
+    .ig-card-number {
+        top: 10px;
+        left: 11px;
+    }
+
+    .ig-card-name {
+        font-size: .78rem;
+    }
+}
+
+/* =========================
+   ACCESSIBILITY
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* Remove destination card bottom-line effect */
+
+.ig-destination-card::after {
+    display: none !important;
+    content: none !important;
+}
+
+.ig-destination-card,
+.ig-destination-card:hover,
+.ig-destination-card.active {
+    border-bottom: 1px solid rgba(255,255,255,.25);
+}
+
+/* Disable the expanding destination card */
+.ig-expansion-clone {
+    visibility: hidden !important;
+}

@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#092c35">
+    <meta name="description" content="Learn more about IslaGo! and our passion for showcasing the beauty of Philippine island destinations.">
+
+    <title>About Us | IslaGo!</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Existing Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --about-dark: #092c35;
+            --about-orange: #f28c45;
+            --about-gold: #ffc078;
+            --about-cream: #fff8ef;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--about-cream);
+            color: var(--about-dark);
+        }
+
+        /* NAVIGATION */
+
+        .about-navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 20;
+            background: transparent;
+        }
+
+        .about-navbar .nav-link {
+            color: white;
+        }
+
+        .about-navbar .nav-link.active {
+            color: var(--about-gold);
+        }
+
+        /* HERO */
+
+        .about-hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 150px 8% 100px;
+            background: var(--about-dark);
+            color: white;
+        }
+
+        .about-hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .about-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(90deg, rgba(5, 27, 32, .88), rgba(5, 27, 32, .35)),
+                linear-gradient(0deg, rgba(5, 27, 32, .45), transparent);
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+        }
+
+        .about-eyebrow {
+            display: inline-block;
+            color: var(--about-gold);
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(2.8rem, 7vw, 6rem);
+            line-height: 1.05;
+            margin: 0 0 25px;
+            font-weight: 800;
+        }
+
+        .about-hero h1 span {
+            color: var(--about-orange);
+        }
+
+        .about-hero p {
+            max-width: 620px;
+            line-height: 1.9;
+            color: rgba(255,255,255,.85);
+            font-size: 1rem;
+        }
+
+        .about-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 25px;
+            padding: 11px 20px;
+            border: 1px solid rgba(255,255,255,.5);
+            border-radius: 30px;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .about-back:hover {
+            background: var(--about-orange);
+            border-color: var(--about-orange);
+            transform: translateX(-4px);
+        }
+
+        /* INTRODUCTION */
+
+        .about-intro {
+            padding: 100px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .about-intro-image {
+            min-height: 420px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(9,44,53,.15);
+        }
+
+        .about-intro-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-section-label {
+            color: var(--about-orange);
+            font-size: .8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .about-intro h2,
+        .about-section-heading h2 {
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            line-height: 1.2;
+            margin: 15px 0 20px;
+        }
+
+        .about-intro p,
+        .about-section-heading p {
+            line-height: 1.9;
+            color: #5c6d70;
+        }
+
+        /* MISSION AND VISION */
+
+        .about-purpose {
+            padding: 90px 8%;
+            background: var(--about-dark);
+            color: white;
+        }
+
+        .about-purpose-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .about-purpose-heading h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin: 12px 0;
+        }
+
+        .about-purpose-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .about-purpose-card {
+            padding: 40px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,.15);
+            background: rgba(255,255,255,.06);
+        }
+
+        .about-purpose-card .purpose-number {
+            color: var(--about-orange);
+            font-size: .85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .about-purpose-card h3 {
+            font-size: 1.7rem;
+            margin: 15px 0;
+        }
+
+        .about-purpose-card p {
+            color: rgba(255,255,255,.75);
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        /* WHY CHOOSE US */
+
+        .about-why {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .about-section-heading {
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .about-why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .about-why-card {
+            padding: 35px 25px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 10px 35px rgba(9,44,53,.07);
+            text-align: left;
+        }
+
+        .about-why-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(242,140,69,.13);
+            color: var(--about-orange);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-why-card h3 {
+            margin: 0 0 12px;
+        }
+
+        .about-why-card p {
+            color: #68777a;
+            line-height: 1.8;
+            font-size: .9rem;
+            margin: 0;
+        }
+
+        /* CONTACT */
+
+        .about-contact {
+            padding: 90px 8%;
+            background: #f0e8dc;
+            text-align: center;
+        }
+
+        .about-contact-content {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .about-contact h2 {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            margin: 15px 0;
+        }
+
+        .about-contact p {
+            color: #5c6d70;
+            line-height: 1.8;
+        }
+
+        .about-contact-note {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 22px;
+            border: 1px dashed rgba(9,44,53,.3);
+            border-radius: 12px;
+            font-size: .9rem;
+        }
+
+        /* FOOTER */
+
+        .about-footer {
+            padding: 35px 8%;
+            background: #061e25;
+            color: white;
+            text-align: center;
+        }
+
+        .about-footer img {
+            width: 125px;
+            max-height: 65px;
+            object-fit: contain;
+        }
+
+        .about-footer p {
+            color: rgba(255,255,255,.7);
+            font-size: .9rem;
+        }
+
+        .about-footer span {
+            color: rgba(255,255,255,.5);
+            font-size: .8rem;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .about-intro {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about-purpose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .about-hero {
+                min-height: 80vh;
+                padding: 140px 6% 75px;
+            }
+
+            .about-intro,
+            .about-purpose,
+            .about-why,
+            .about-contact {
+                padding: 70px 6%;
+            }
+
+            .about-intro-image,
+            .about-intro-image img {
+                min-height: 280px;
+            }
+
+            .about-why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-purpose-card {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main id="mainContent">
+
+        <!-- NAVIGATION -->
+        <header class="navbar about-navbar">
+
+            <a href="index.html" class="nav-brand">
+                <img src="logo.png" alt="IslaGo!">
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#destinations" class="nav-link">Destinations</a>
+                <a href="packages.html" class="nav-link">Packages</a>
+                <a href="booking.html" class="nav-link">Book a Tour</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="#contact" class="nav-link nav-contact">Contact</a>
+            </nav>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="about-hero">
+
+            <video class="about-hero-video"
+                   autoplay muted loop playsinline
+                   preload="metadata"
+                   poster="images/el-nido.png">
+
+                <source src="videos/el-nido.mp4" type="video/mp4">
+
+            </video>
+
+            <div class="about-hero-content">
+
+                <span class="about-eyebrow">GET TO KNOW US</span>
+
+                <h1>
+                    MORE THAN A DESTINATION.
+                    <span>IT'S AN EXPERIENCE.</span>
+                </h1>
+
+                <p>
+                    Discover the story behind IslaGo! and our passion
+                    for showcasing the beauty, culture, and unforgettable
+                    experiences of the Philippine islands.
+                </p>
+
+                <button class="about-back" id="backButton" type="button">
+                    ← Back
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT INTRODUCTION -->
+        <section class="about-intro">
+
+            <div class="about-intro-image">
+                <img src="images/bohol.png"
+                     alt="Beautiful island scenery in the Philippines"
+                     loading="lazy">
+            </div>
+
+            <div class="about-intro-content">
+
+                <span class="about-section-label">WHO WE ARE</span>
+
+                <h2>Welcome to IslaGo!</h2>
+
+                <p>
+                    IslaGo! is a Philippine island travel platform designed
+                    to help travelers discover beautiful destinations and
+                    explore getaway options in one convenient place.
+                </p>
+
+                <p>
+                    From breathtaking beaches to remarkable island
+                    landscapes, we aim to make discovering your next
+                    Philippine adventure easier and more enjoyable.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MISSION AND VISION -->
+        <section class="about-purpose">
+
+            <div class="about-purpose-heading">
+
+                <span class="about-section-label">WHAT DRIVES US</span>
+
+                <h2>Our Mission &amp; Vision</h2>
+
+                <p>
+                    The purpose and direction behind the IslaGo! experience.
+                </p>
+
+            </div>
+
+            <div class="about-purpose-grid">
+
+                <article class="about-purpose-card">
+
+                    <span class="purpose-number">01 / OUR MISSION</span>
+
+                    <h3>Making Island Travel Accessible</h3>
+
+                    <p>
+                        To provide travelers with an accessible and
+                        convenient platform for discovering Philippine
+                        island destinations and exploring travel packages
+                        that suit their needs.
+                    </p>
+
+                </article>
+
+                <article class="about-purpose-card">
+
+                    <span class="purpose-number">02 / OUR VISION</span>
+
+                    <h3>Showcasing the Beauty of the Philippines</h3>
+
+                    <p>
+                        To become a trusted travel discovery platform
+                        that encourages people to explore the Philippines
+                        and appreciate the beauty of its islands.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY CHOOSE ISLAGO -->
+        <section class="about-why">
+
+            <div class="about-section-heading">
+
+                <span class="about-section-label">THE ISLAGO! EXPERIENCE</span>
+
+                <h2>Why Explore With IslaGo?</h2>
+
+                <p>
+                    Discover what makes planning your next island getaway
+                    a more convenient experience.
+                </p>
+
+            </div>
+
+            <div class="about-why-grid">
+
+                <article class="about-why-card">
+                    <div class="about-why-icon">🌴</div>
+                    <h3>Beautiful Destinations</h3>
+                    <p>
+                        Explore a collection of remarkable island
+                        destinations across the Philippines.
+                    </p>
+                </article>
+
+                <article class="about-why-card">
+                    <div class="about-why-icon">🧳</div>
+                    <h3>Travel Packages</h3>
+                    <p>
+                        Discover different getaway packages designed
+                        for solo travelers, couples, families, and groups.
+                    </p>
+                </article>
+
+                <article class="about-why-card">
+                    <div class="about-why-icon">🗺️</div>
+                    <h3>Easy Exploration</h3>
+                    <p>
+                        Browse destinations and travel options through
+                        one convenient platform.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="about-contact" id="contact">
+
+            <div class="about-contact-content">
+
+                <span class="about-section-label">LET'S CONNECT</span>
+
+                <h2>Have Questions?</h2>
+
+                <p>
+                    Interested in exploring the Philippines with IslaGo!?
+                    We'd love to hear from you. Contact information will
+                    be available here once finalized.
+                </p>
+
+                <div class="about-contact-note">
+                    Official contact details coming soon.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="about-footer">
+
+            <img src="logo.png" alt="IslaGo!">
+
+            <p>Go Where the Island Calls.</p>
+
+            <span>© 2026 IslaGo! All Rights Reserved.</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <script>
+        document.getElementById("backButton").addEventListener("click", function () {
+            const previousPage = document.referrer;
+
+            if (
+                previousPage &&
+                new URL(previousPage).origin === window.location.origin
+            ) {
+                window.history.back();
+            } else {
+                window.location.href = "index.html";
+            }
+        });
+    </script>
+
+</body>
+</html>

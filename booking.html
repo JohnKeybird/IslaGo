@@ -22,6 +22,34 @@
             color: var(--white, #fff);
         }
 
+        /* BACK BUTTON */
+
+        .booking-back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 19px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 30px;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .booking-back-button:hover {
+            background: var(--golden-yellow, #ffb638);
+            color: #18333a;
+            border-color: var(--golden-yellow, #ffb638);
+            transform: translateX(-4px);
+        }
+
+        /* BOOKING HEADING */
+
         .booking-heading {
             max-width: 750px;
             margin: 0 auto 45px;
@@ -41,6 +69,8 @@
             line-height: 1.7;
             opacity: .8;
         }
+
+        /* BOOKING CONTAINER */
 
         .booking-container {
             max-width: 1000px;
@@ -69,6 +99,8 @@
             color: var(--golden-yellow, #ffb638);
             font-size: 1rem;
         }
+
+        /* FORM FIELDS */
 
         .booking-field {
             margin-bottom: 18px;
@@ -117,6 +149,8 @@
             gap: 15px;
         }
 
+        /* SUMMARY */
+
         .booking-summary {
             position: sticky;
             top: 25px;
@@ -158,6 +192,8 @@
             margin-top: 20px;
         }
 
+        /* SUBMIT BUTTON */
+
         .booking-submit {
             width: 100%;
             border: 0;
@@ -183,6 +219,8 @@
             margin-top: 12px;
             line-height: 1.5;
         }
+
+        /* RESPONSIVE */
 
         @media (max-width: 800px) {
             .booking-container {
@@ -227,18 +265,40 @@
             </a>
 
             <button class="menu-toggle" id="menuToggle"
-                    aria-label="Open navigation" aria-expanded="false">
+                    type="button"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+
                 <span></span>
                 <span></span>
                 <span></span>
+
             </button>
 
             <nav class="nav-links" id="navLinks">
+
                 <a href="index.html" class="nav-link">Home</a>
-                <a href="index.html#home" class="nav-link">Destinations</a>
-                <a href="packages.html" class="nav-link">Packages</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="about.html#contact" class="nav-link nav-contact">Contact</a>
+
+                <a href="index.html#destinations" class="nav-link">
+                    Destinations
+                </a>
+
+                <a href="packages.html" class="nav-link">
+                    Packages
+                </a>
+
+                <a href="booking.html" class="nav-link active">
+                    Book a Tour
+                </a>
+
+                <a href="about.html" class="nav-link">
+                    About
+                </a>
+
+                <a href="about.html#contact" class="nav-link nav-contact">
+                    Contact
+                </a>
+
             </nav>
 
         </header>
@@ -250,9 +310,15 @@
 
         <section class="booking-section">
 
+            <button class="booking-back-button" id="backButton" type="button">
+                <span>←</span> Back
+            </button>
+
             <div class="booking-heading">
 
-                <p class="info-label">YOUR NEXT ADVENTURE STARTS HERE</p>
+                <p class="info-label">
+                    YOUR NEXT ADVENTURE STARTS HERE
+                </p>
 
                 <h1>
                     BOOK YOUR <span>ISLAND GETAWAY.</span>
@@ -365,8 +431,10 @@
 
                             <label for="travelDate">Travel Date *</label>
 
-                            <input type="date" id="travelDate"
-                                   name="travelDate" required>
+                            <input type="date"
+                                   id="travelDate"
+                                   name="travelDate"
+                                   required>
 
                         </div>
 
@@ -375,9 +443,13 @@
 
                             <label for="travelers">Number of Travelers *</label>
 
-                            <input type="number" id="travelers"
-                                   name="travelers" min="1" max="25"
-                                   value="1" required>
+                            <input type="number"
+                                   id="travelers"
+                                   name="travelers"
+                                   min="1"
+                                   max="25"
+                                   value="1"
+                                   required>
 
                         </div>
 
@@ -386,9 +458,12 @@
 
                     <div class="booking-field">
 
-                        <label for="requests">Additional Requests (Optional)</label>
+                        <label for="requests">
+                            Additional Requests (Optional)
+                        </label>
 
-                        <textarea id="requests" name="requests"
+                        <textarea id="requests"
+                                  name="requests"
                                   placeholder="Tell us if you have any special requests..."></textarea>
 
                     </div>
@@ -402,9 +477,11 @@
 
                         <label for="customerName">Full Name *</label>
 
-                        <input type="text" id="customerName"
+                        <input type="text"
+                               id="customerName"
                                name="customerName"
-                               placeholder="Enter your full name" required>
+                               placeholder="Enter your full name"
+                               required>
 
                     </div>
 
@@ -415,8 +492,11 @@
 
                             <label for="email">Email Address *</label>
 
-                            <input type="email" id="email" name="email"
-                                   placeholder="example@email.com" required>
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="example@email.com"
+                                   required>
 
                         </div>
 
@@ -425,15 +505,19 @@
 
                             <label for="phone">Contact Number *</label>
 
-                            <input type="tel" id="phone" name="phone"
-                                   placeholder="09XXXXXXXXX" required>
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   placeholder="09XXXXXXXXX"
+                                   required>
 
                         </div>
 
                     </div>
 
 
-                    <p class="booking-message" id="bookingMessage"
+                    <p class="booking-message"
+                       id="bookingMessage"
                        role="alert"></p>
 
 
@@ -482,7 +566,9 @@
 
                     <div class="summary-line">
                         <span>Total Package Price</span>
-                        <span class="booking-total" id="summaryPrice">₱0</span>
+                        <span class="booking-total" id="summaryPrice">
+                            ₱0
+                        </span>
                     </div>
 
 
@@ -508,11 +594,33 @@
     </main>
 
 
-    <!-- GLOBAL WEBSITE JAVASCRIPT -->
-    <script src="script.js"></script>
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
 
-    <!-- BOOKING PAGE JAVASCRIPT -->
+    <script src="script.js"></script>
     <script src="booking.js"></script>
+
+    <script>
+        document.getElementById("backButton").addEventListener("click", function () {
+
+            const previousPage = document.referrer;
+
+            try {
+                if (
+                    previousPage &&
+                    new URL(previousPage).origin === window.location.origin
+                ) {
+                    window.history.back();
+                } else {
+                    window.location.href = "index.html";
+                }
+            } catch {
+                window.location.href = "index.html";
+            }
+
+        });
+    </script>
 
 </body>
 </html>

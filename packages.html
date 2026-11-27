@@ -6,19 +6,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tour Packages | IslaGo!</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            padding: 10px 18px;
+            border: 1px solid rgba(9, 44, 53, 0.2);
+            border-radius: 30px;
+            background: transparent;
+            color: #092c35;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s ease,
+                        color 0.25s ease,
+                        transform 0.25s ease;
+        }
+
+        .page-back-button:hover {
+            background: #092c35;
+            color: white;
+            transform: translateX(-3px);
+        }
+    </style>
 </head>
+
 <body>
 
     <main id="mainContent">
 
         <!-- NAVIGATION -->
         <header class="navbar">
+
             <a href="index.html" class="nav-brand">
                 <img src="logo.png" alt="IslaGo!">
             </a>
 
             <button class="menu-toggle" id="menuToggle"
-                    aria-label="Open navigation" aria-expanded="false">
+                    type="button"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -26,17 +57,25 @@
 
             <nav class="nav-links" id="navLinks">
                 <a href="index.html" class="nav-link">Home</a>
-                <a href="index.html#home" class="nav-link">Destinations</a>
+                <a href="index.html#destinations" class="nav-link">Destinations</a>
                 <a href="packages.html" class="nav-link active">Packages</a>
+                <a href="booking.html" class="nav-link">Book a Tour</a>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="about.html#contact" class="nav-link nav-contact">Contact</a>
             </nav>
+
         </header>
+
 
         <!-- PACKAGES SECTION -->
         <section class="packages-section" id="packages">
 
+            <button class="page-back-button" id="backButton" type="button">
+                <span>←</span> Back
+            </button>
+
             <div class="packages-heading">
+
                 <p class="info-label">FIND YOUR PERFECT GETAWAY</p>
 
                 <h1>EXPLORE OUR <span>TOUR PACKAGES.</span></h1>
@@ -46,7 +85,9 @@
                     or with your favorite people, IslaGo! has an affordable
                     getaway waiting for you.
                 </p>
+
             </div>
+
 
             <div class="packages-grid">
 
@@ -75,6 +116,7 @@
                        class="package-button">BOOK NOW <span>↗</span></a>
                 </article>
 
+
                 <!-- DUO ESCAPE -->
                 <article class="package-card">
                     <div class="package-top">
@@ -99,6 +141,7 @@
                     <a href="booking.html?package=IslaGo%20Duo%20Escape"
                        class="package-button">BOOK NOW <span>↗</span></a>
                 </article>
+
 
                 <!-- BARKADA -->
                 <article class="package-card">
@@ -125,6 +168,7 @@
                        class="package-button">BOOK NOW <span>↗</span></a>
                 </article>
 
+
                 <!-- BIG BARKADA -->
                 <article class="package-card">
                     <div class="package-top">
@@ -150,6 +194,7 @@
                     <a href="booking.html?package=IslaGo%20Big%20Barkada"
                        class="package-button">BOOK NOW <span>↗</span></a>
                 </article>
+
 
                 <!-- BIG FAMILY GETAWAY -->
                 <article class="package-card">
@@ -182,11 +227,12 @@
                        class="package-button">BOOK NOW <span>↗</span></a>
                 </article>
 
+
                 <!-- SQUAD AND FAMILY BUNDLE -->
                 <article class="package-card">
                     <div class="package-top">
                         <span class="package-category">GROUP BUNDLE</span>
-                        <h3>IslaGo Squad & Family Bundle</h3>
+                        <h3>IslaGo Squad &amp; Family Bundle</h3>
                         <p class="package-price">₱17,870–₱53,610</p>
                         <p class="package-capacity">16–25 Travelers · 2D1N</p>
                     </div>
@@ -215,12 +261,14 @@
 
             </div>
 
+
             <p class="packages-note">
                 All packages are for 2 days and 1 night (2D1N).
                 Final package prices depend on the selected destination.
             </p>
 
         </section>
+
 
         <!-- FOOTER -->
         <footer class="site-footer">
@@ -231,6 +279,28 @@
 
     </main>
 
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
+
+    <script>
+        document.getElementById("backButton").addEventListener("click", function () {
+            const previousPage = document.referrer;
+
+            try {
+                if (
+                    previousPage &&
+                    new URL(previousPage).origin === window.location.origin
+                ) {
+                    window.history.back();
+                } else {
+                    window.location.href = "index.html";
+                }
+            } catch {
+                window.location.href = "index.html";
+            }
+        });
+    </script>
+
 </body>
 </html>
