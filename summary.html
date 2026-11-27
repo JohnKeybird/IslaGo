@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review Your Booking | IslaGo!</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .summary-page {
+            min-height: 100vh;
+            padding: 130px 20px 60px;
+            background: #f5f8f8;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .summary-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .summary-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .summary-heading h1 {
+            color: #17343b;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .summary-heading p {
+            color: #718087;
+        }
+
+        .summary-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
+        }
+
+        .summary-section-title {
+            color: #17343b;
+            font-size: 1.1rem;
+            margin: 25px 0 15px;
+        }
+
+        .summary-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f0;
+        }
+
+        .summary-row span:first-child {
+            color: #718087;
+        }
+
+        .summary-row strong {
+            color: #17343b;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-total {
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 12px;
+            background: #fff4e9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .summary-total span {
+            color: #17343b;
+            font-weight: 600;
+        }
+
+        .summary-total strong {
+            color: #e87932;
+            font-size: 1.5rem;
+        }
+
+        .summary-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .summary-actions button {
+            border: none;
+            border-radius: 9px;
+            padding: 14px 22px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .edit-button {
+            background: #e9eeee;
+            color: #17343b;
+        }
+
+        .confirm-button {
+            background: #f28c45;
+            color: white;
+        }
+
+        .summary-note {
+            color: #879397;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 600px) {
+            .summary-card {
+                padding: 22px;
+            }
+
+            .summary-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .summary-row strong {
+                text-align: left;
+            }
+
+            .summary-actions {
+                flex-direction: column;
+            }
+
+            .summary-actions button {
+                width: 100%;
+            }
+
+            .summary-total strong {
+                font-size: 1.2rem;
+            }
+        }
+
+        .booking-qr-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 25px;
+            background: #f5f8f8;
+            border-radius: 12px;
+        }
+
+        .booking-qr-section h2 {
+            color: #17343b;
+            margin-bottom: 8px;
+        }
+
+        .booking-qr-section p {
+            color: #718087;
+            font-size: 0.9rem;
+        }
+
+        #qrCode {
+            display: flex;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        #qrCode img,
+        #qrCode canvas {
+            max-width: 100%;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="summary-page">
+        <div class="summary-container">
+
+            <div class="summary-heading">
+                <h1>Review Your Booking</h1>
+                <p>Please check your travel details before proceeding.</p>
+            </div>
+
+            <section class="summary-card">
+
+                <h2 class="summary-section-title">Trip Details</h2>
+
+                <div class="summary-row">
+                    <span>Package</span>
+                    <strong id="summaryPackage">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Region</span>
+                    <strong id="summaryRegion">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Island</span>
+                    <strong id="summaryIsland">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Destination</span>
+                    <strong id="summaryDestination">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Travelers</span>
+                    <strong id="summaryTravelers">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Travel Date</span>
+                    <strong id="summaryDate">—</strong>
+                </div>
+
+                <h2 class="summary-section-title">Customer Information</h2>
+
+                <div class="summary-row">
+                    <span>Full Name</span>
+                    <strong id="summaryName">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Email</span>
+                    <strong id="summaryEmail">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Phone</span>
+                    <strong id="summaryPhone">—</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Special Requests</span>
+                    <strong id="summaryRequests">None</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Estimated Total</span>
+                    <strong id="summaryTotal">₱0</strong>
+                </div>
+
+                <!-- BOOKING QR CODE -->
+                <div class="booking-qr-section">
+                    <h2>Booking QR Code</h2>
+
+                    <p>Scan this QR code to identify your booking.</p>
+
+                    <div id="qrCode"></div>
+
+                    <p>
+                        Booking Reference:
+                        <strong id="bookingReference">—</strong>
+                    </p>
+                </div>
+
+                <div class="summary-actions">
+                    <button class="edit-button" id="editBooking">
+                        ← Edit Booking
+                    </button>
+
+                    <button class="confirm-button" id="confirmBooking">
+                        Confirm Booking →
+                    </button>
+                </div>
+
+                <p class="summary-note">
+                    Please make sure all information is correct before proceeding.
+                </p>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- QR CODE LIBRARY -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- SUMMARY SCRIPT -->
+    <script src="summary.js"></script>
+
+</body>
+</html>

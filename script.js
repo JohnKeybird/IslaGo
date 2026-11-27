@@ -4,9 +4,10 @@
 ========================================= */
 
 
+
 /* =========================================
    LOADING SCREEN
-   Works only on pages with a loader.
+   Shows only on the first visit per tab session.
 ========================================= */
 
 const loaderScreen = document.getElementById("loaderScreen");
@@ -15,34 +16,50 @@ const mainContent = document.getElementById("mainContent");
 const loadingProgress = document.querySelector(".loading-progress");
 const loadingPercent = document.querySelector(".loading-percent");
 
+const loaderAlreadyShown =
+    sessionStorage.getItem("islagoLoaderShown") === "true";
+
 let progress = 0;
 
 if (loaderScreen && mainContent && loadingProgress && loadingPercent) {
 
-    const loadingInterval = setInterval(() => {
+    if (loaderAlreadyShown) {
 
-        progress++;
+        // Skip animation when returning to the landing page.
+        loaderScreen.classList.add("loader-finished");
+        mainContent.classList.add("show-content");
 
-        loadingProgress.style.width = `${progress}%`;
-        loadingPercent.textContent = `${progress}%`;
+    } else {
 
-        if (progress >= 100) {
+        // Remember that the loader has started in this tab session.
+        sessionStorage.setItem("islagoLoaderShown", "true");
 
-            clearInterval(loadingInterval);
+        const loadingInterval = setInterval(() => {
 
-            setTimeout(() => {
+            progress++;
 
-                loaderScreen.classList.add("loader-finished");
+            loadingProgress.style.width = `${progress}%`;
+            loadingPercent.textContent = `${progress}%`;
+
+            if (progress >= 100) {
+
+                clearInterval(loadingInterval);
 
                 setTimeout(() => {
-                    mainContent.classList.add("show-content");
-                }, 1000);
 
-            }, 500);
+                    loaderScreen.classList.add("loader-finished");
 
-        }
+                    setTimeout(() => {
+                        mainContent.classList.add("show-content");
+                    }, 1000);
 
-    }, 40);
+                }, 500);
+
+            }
+
+        }, 40);
+
+    }
 
 } else if (mainContent) {
 
@@ -50,6 +67,7 @@ if (loaderScreen && mainContent && loadingProgress && loadingPercent) {
     mainContent.classList.add("show-content");
 
 }
+
 
 
 /* =========================================

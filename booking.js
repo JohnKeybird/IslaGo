@@ -721,64 +721,51 @@ function formatCurrency(amount) {
 }
 
 
-/* =========================================
-   13. UPDATE BOOKING SUMMARY
-========================================= */
 
 function updateSummary() {
 
-    const selectedPackage = packages[packageSelect.value];
-
+    // Keep the calculated price updated.
     calculatedPrice = calculatePrice();
 
+    // Update summary only if the elements exist.
+    if (summaryPackage) {
+        const selectedPackage = packages[packageSelect.value];
 
-    // PACKAGE
-
-    summaryPackage.textContent = selectedPackage
-        ? selectedPackage.name
-        : "Not selected";
-
-
-    // DESTINATION
-
-    summaryDestination.textContent =
-        destinationSelect.value || "Not selected";
-
-
-    // TRAVELERS
-
-    summaryTravelers.textContent =
-        travelersInput.value || "1";
-
-
-    // TRAVEL DATE
-
-    if (travelDateInput.value) {
-
-        const formattedDate = new Date(
-            travelDateInput.value + "T00:00:00"
-        ).toLocaleDateString("en-PH", {
-            month: "short",
-            day: "numeric",
-            year: "numeric"
-        });
-
-        summaryDate.textContent = formattedDate;
-
-    } else {
-
-        summaryDate.textContent = "Not selected";
-
+        summaryPackage.textContent = selectedPackage
+            ? selectedPackage.name
+            : "Not selected";
     }
 
+    if (summaryDestination) {
+        summaryDestination.textContent =
+            destinationSelect.value || "Not selected";
+    }
 
-    // TOTAL PRICE
+    if (summaryTravelers) {
+        summaryTravelers.textContent =
+            travelersInput.value || "1";
+    }
 
-    summaryPrice.textContent = calculatedPrice > 0
-        ? formatCurrency(calculatedPrice)
-        : "₱0";
+    if (summaryDate) {
+        summaryDate.textContent = travelDateInput.value
+            ? new Date(
+                travelDateInput.value + "T00:00:00"
+              ).toLocaleDateString("en-PH", {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+              })
+            : "Not selected";
+    }
+
+    if (summaryPrice) {
+        summaryPrice.textContent = calculatedPrice > 0
+            ? formatCurrency(calculatedPrice)
+            : "₱0";
+    }
 
 }
+
 
 
 /* =========================================
@@ -992,10 +979,22 @@ bookingForm.addEventListener("submit", function (event) {
     };
 
 
-    // REDIRECT TO BOOKING SUMMARY
 
-    const query = new URLSearchParams(booking);
+        // GENERATE UNIQUE BOOKING REFERENCE
+        booking.bookingReference =
+            "IG-" +
+            Date.now().toString(36).toUpperCase() +
+            "-" +
+            Math.random().toString(36).substring(2, 7).toUpperCase();
 
-    window.location.href = "summary.html?" + query.toString();
+        // SAVE BOOKING DETAILS PERMANENTLY
+        localStorage.setItem(
+            "islagoBooking",
+            JSON.stringify(booking)
+        );
+
+        // OPEN SEPARATE SUMMARY PAGE
+        window.location.href = "summary.html";
+
 
 });
