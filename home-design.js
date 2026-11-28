@@ -287,6 +287,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const nextVideo = activeVideo.cloneNode(false);
 
         nextVideo.removeAttribute("id");
+
+        // Prevent the clone from inheriting the previous video's source.
+        nextVideo.removeAttribute("src");
+
         nextVideo.classList.add("ig-video-layer");
 
         nextVideo.autoplay = true;
@@ -301,9 +305,10 @@ document.addEventListener("DOMContentLoaded", () => {
         nextVideo.style.transition =
             `opacity ${VIDEO_CROSSFADE_DURATION}ms cubic-bezier(.22, 1, .36, 1)`;
 
-        hero.appendChild(nextVideo);
-
+        // Assign the correct video before adding it to the page.
         nextVideo.src = videoPath;
+
+        hero.appendChild(nextVideo);
         nextVideo.load();
 
         try {
@@ -405,6 +410,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return previousPositions;
     }
 
+
     function animateCardReordering(previousPositions) {
         if (!previousPositions || prefersReducedMotion) return;
 
@@ -419,6 +425,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (Math.abs(deltaX) < 1 && Math.abs(deltaY) < 1) return;
 
+            // Skip cards that wrap across the entire carousel.
+            // This prevents the sudden flying movement.
+            if (Math.abs(deltaX) > current.width * 1.5) {
+                return;
+            }
+
             card.animate(
                 [
                     {
@@ -430,11 +442,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 ],
                 {
                     duration: CARD_REORDER_DURATION,
-                    easing: "cubic-bezier(.22, 1, .36, 1)"
+                    easing: "cubic-bezier(0.4, 0, 0.2, 1)"
                 }
             );
         });
     }
+
 
     // ==========================================
     // DESTINATION ACTIVATION
