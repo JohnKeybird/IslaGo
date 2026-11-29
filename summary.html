@@ -119,8 +119,29 @@
         }
 
         .confirm-button {
-            background: #f28c45;
-            color: white;
+            background: linear-gradient(135deg, #f28c45, #ffad61);
+            color: #ffffff;
+
+            border: none;
+            border-radius: 10px;
+
+            padding: 14px 22px;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+
+            text-decoration: none;
+            text-align: center;
+
+            box-shadow: 0 4px 10px rgba(242, 140, 69, 0.20);
+
+            transition: all 0.25s ease;
+        }
+
+        .confirm-button:hover {
+            background: linear-gradient(135deg, #e87932, #f28c45);
+            box-shadow: 0 6px 14px rgba(242, 140, 69, 0.30);
         }
 
         .summary-note {
@@ -279,9 +300,9 @@
                         ← Edit Booking
                     </button>
 
-                    <button class="confirm-button" id="confirmBooking">
-                        Confirm Booking →
-                    </button>
+                <a href="index.html" class="confirm-button" id="goToHome">
+                    GO TO HOME →
+                </a>
                 </div>
 
                 <p class="summary-note">
