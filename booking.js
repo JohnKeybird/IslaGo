@@ -851,16 +851,21 @@ if (packageFromUrl && packageNameToValue[packageFromUrl]) {
 updateSummary();
 
 
+
 /* =========================================
    18. SUBMIT BOOKING
+   Google Sheets Integration
 ========================================= */
 
-bookingForm.addEventListener("submit", function (event) {
+bookingForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
     bookingMessage.textContent = "";
 
+    const submitButton = bookingForm.querySelector(
+        'button[type="submit"]'
+    );
 
     // GET SELECTED PACKAGE
 
@@ -958,6 +963,8 @@ bookingForm.addEventListener("submit", function (event) {
             regionSelect.selectedIndex
         ].text,
 
+        regionKey: regionSelect.value,
+
         island: islandSelect.value,
 
         destination: destinationSelect.value,
@@ -979,22 +986,81 @@ bookingForm.addEventListener("submit", function (event) {
     };
 
 
+    // GENERATE UNIQUE BOOKING REFERENCE
 
-        // GENERATE UNIQUE BOOKING REFERENCE
-        booking.bookingReference =
-            "IG-" +
-            Date.now().toString(36).toUpperCase() +
-            "-" +
-            Math.random().toString(36).substring(2, 7).toUpperCase();
+    booking.bookingReference =
+        "IG-" +
+        Date.now().toString(36).toUpperCase() +
+        "-" +
+        Math.random().toString(36).substring(2, 7).toUpperCase();
 
-        // SAVE BOOKING DETAILS PERMANENTLY
+
+    // SAVE LOCAL BACKUP
+
+    try {
+
         localStorage.setItem(
             "islagoBooking",
             JSON.stringify(booking)
         );
 
-        // OPEN SEPARATE SUMMARY PAGE
+    } catch (error) {
+
+        bookingMessage.textContent =
+            "Unable to save your booking locally. Please check your browser storage.";
+
+        return;
+
+    }
+
+
+    // PREVENT MULTIPLE SUBMISSIONS
+
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "SENDING BOOKING...";
+    }
+
+    bookingMessage.textContent =
+        "Submitting your booking. Please wait...";
+
+
+    // SEND BOOKING TO GOOGLE SHEETS
+
+    try {
+
+        await fetch(
+            "https://script.google.com/macros/s/AKfycbxuNpSAvcCA2KqV51JHpjqGT7cKQQNxMQUe20icCukMIAtFKpLpPZSyOMX3CyGUMvqwEg/exec",
+            {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(booking)
+            }
+        );
+
+        // CONTINUE TO EXISTING SUMMARY PAGE
+
         window.location.href = "summary.html";
 
+    } catch (error) {
+
+        console.error(
+            "Google Sheets submission error:",
+            error
+        );
+
+        bookingMessage.textContent =
+            "We couldn't send your booking to Google Sheets. Your booking is saved locally. Please try again.";
+
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "REVIEW MY BOOKING →";
+        }
+
+    }
 
 });
+
